@@ -20,7 +20,7 @@ export function initBookValidation(root: HTMLElement) {
   once(isBook ? 'book_page_viewed' : 'business_page_viewed');
   find('[data-book-cta]')?.addEventListener('click', () => once('book_reservation_clicked'));
   root.querySelectorAll<HTMLDetailsElement>('[data-book-preview]').forEach(details => {
-    details.addEventListener('toggle', () => { if (details.open) once('book_preview_opened'); });
+    details.querySelector('summary')?.addEventListener('click', () => { if (!details.open) once('book_preview_opened'); });
   });
   const price = find('[data-book-price]');
   if (price && 'IntersectionObserver' in window) {

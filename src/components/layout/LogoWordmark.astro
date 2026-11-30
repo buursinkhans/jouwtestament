@@ -1,0 +1,24 @@
+---
+// Wordmark next to the mark: lowercase by style only, so the text itself stays "Helder Nalaten"
+// for screen readers, search engines and copying. Size comes from the parent.
+import { site } from '../../config/site';
+
+const [first, ...rest] = site.name.split(' ');
+---
+
+<span class="wordmark">{first} <b>{rest.join(' ')}</b></span>
+
+<style>
+  .wordmark {
+    font-family: var(--font-body);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+    text-transform: lowercase;
+    white-space: nowrap;
+  }
+
+  b {
+    font-weight: 800;
+  }
+</style>

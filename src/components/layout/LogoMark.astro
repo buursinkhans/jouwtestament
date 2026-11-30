@@ -1,16 +1,15 @@
 ---
-// Logo mark, option A "Heldere lijn" (owner 2026-09-30): an H whose crossbar runs on as a line,
-// passing something on. Keep in sync with design/logo/generate-assets.mjs.
+// Logo mark "Twee bladen" (owner 2026-11-30): two "bladen", Dutch for both pages and leaves,
+// a smaller and a larger one. Keep in sync with design/logo/generate-assets.mjs.
 interface Props {
   size?: number;
 }
 const { size = 40 } = Astro.props;
 ---
 
-<svg class="logo-mark" viewBox="0 0 120 120" width={size} height={size} aria-hidden="true" focusable="false">
-  <rect width="120" height="120" rx="28" fill="var(--color-primary)"></rect>
-  <path d="M32 30v60M32 60h26M58 30v60" stroke="#fff" stroke-width="11" stroke-linecap="round"></path>
-  <path d="M58 60h32" stroke="var(--color-accent)" stroke-width="11" stroke-linecap="round"></path>
+<svg class="logo-mark" viewBox="4 6 92 88" width={size} height={size} aria-hidden="true" focusable="false">
+  <path d="M46 90C22 90 8 74 8 48V38C30 38 46 55 46 78Z" fill="var(--logo-primary, var(--color-primary))"></path>
+  <path d="M54 90V50C54 26 69 10 92 10V44C92 72 77 90 54 90Z" fill="var(--logo-accent, var(--color-accent))"></path>
 </svg>
 
 <style>

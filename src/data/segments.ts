@@ -272,7 +272,7 @@ export const segments: Segment[] = [
     tileSub: 'Help ze het te regelen, voordat het te laat is.',
     breadcrumb: 'Je ouders',
     title: 'Erfenis bespreken met je ouders | Helder Nalaten',
-    description: 'Hoe begin je over de erfenis met je ouders? Gebruik een openingszin en maak gratis een agenda voor jullie gesprek.',
+    description: 'Hoe begin je over de erfenis met je ouders? Gebruik een openingszin en maak een agenda voor jullie gesprek.',
     h1: 'Erfenis bespreken met je ouders',
     shortAnswer:
       'Kies een rustig moment. Je kunt beginnen met: “Ik wil later niet hoeven raden wat jullie wilden. Zullen we eens praten over wat jullie belangrijk vinden?”',

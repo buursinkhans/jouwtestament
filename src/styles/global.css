@@ -1,41 +1,57 @@
-/* Design tokens and base styles (docs/04-design-system.md, modern version 2026-09-28).
+/* Design tokens and base styles ("keukentafel" direction, 2026-11-30).
    Components use these tokens only, never loose hex values.
-   Rules: one typeface (Inter), five font sizes (h1, h2, h3, body, small), neutral light
-   backgrounds, near-black headings, green only as a small accent, orange only for the
-   primary button. No large coloured areas. */
+   Warm paper, petrol ink, brick red only for the main button, Lora headings, Jakarta text. */
+
+@font-face {
+  font-family: 'Editorial Lora';
+  src: url('/home-editorial/lora.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Editorial Jakarta';
+  src: url('/home-editorial/jakarta.woff2') format('woff2');
+  font-weight: 400 800;
+  font-display: swap;
+}
 
 :root {
-  --color-ground: #f7f7f5;
+  --color-paper: #f7f2ea;
+  --color-ground: #efe9de;
   --color-surface: #ffffff;
-  --color-ink: #141c1a;
-  --color-ink-soft: #141c1a; /* same as ink: one text colour */
-  --color-muted: #5d6865;
-  --color-primary: #1f3d36;
+  --color-ink: #15363a;
+  --color-ink-soft: #15363a; /* same as ink: one text colour */
+  --color-muted: #4d6360;
+  --color-primary: #15363a;
   --color-primary-line: #3c5a52;
   --color-on-primary-soft: #c9d6d1;
-  --color-accent: #a8552b;
-  --color-accent-hover: #8a3f1c;
-  --color-border: #e5e5e1;
-  --color-input-border: #c8c8c3;
-  --color-tint: #eaf0ee; /* light primary tint, e.g. inactive step numbers */
+  --color-accent: #a33f2b;
+  --color-accent-hover: #83321f;
+  --color-accent-light: #e08a6f; /* the logo accent on dark surfaces */
+  --color-border: #ddd5c6;
+  --color-input-border: #738c85;
+  --color-tint: #dce6dd;
 
-  --font-body: 'Inter Variable', 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Editorial Jakarta', 'Segoe UI', system-ui, sans-serif;
+  --font-heading: 'Editorial Lora', Georgia, serif;
+  --home-heading: var(--font-heading);
 
   --content-max: 1200px;
   --gutter: 20px;
   --section-pad: 32px; /* halved 2026-09-29 (owner) */
-  --radius-card: 16px;
-  --radius-panel: 20px;
-  --radius-small: 12px;
-  --radius-input: 10px;
-  --radius-pill: 999px;
+  --radius-card: 6px;
+  --radius-panel: 6px;
+  --radius-small: 6px;
+  --radius-input: 6px;
+  --radius-pill: 6px;
   --shadow-card: 0 8px 24px rgba(20, 28, 26, 0.06);
 
   /* Five sizes only */
   --fs-h1: 32px;
   --fs-h2: 26px;
   --fs-h3: 20px;
-  --fs-body: 16px;
+  --fs-body: 17px;
   --fs-small: 14px;
   /* aliases, kept so components stay on the same five sizes */
   --fs-stat: var(--fs-h2);
@@ -50,8 +66,8 @@
     --section-pad: 48px;
     --fs-h1: 44px;
     --fs-h2: 30px;
-    --fs-body: 17px;
-    --fs-small: 14px;
+    --fs-body: 18px;
+    --fs-small: 15px;
   }
 }
 
@@ -72,19 +88,18 @@ html {
 
 body {
   margin: 0;
-  background: var(--color-surface);
+  background: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: 1.6;
-  font-feature-settings: 'cv11', 'ss01';
   -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--font-body);
+  font-family: var(--font-heading);
   font-weight: 700;
   color: var(--color-ink);
   margin: 0 0 0.5em;
@@ -281,6 +296,26 @@ a:not([class]):hover {
 .btn-secondary:active {
   background: var(--color-accent-hover);
   color: #fff;
+}
+
+/* Second action: outlined, so the filled main button stays dominant */
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 22px;
+  border: 1.5px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--color-primary);
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+}
+
+.btn-outline:hover {
+  background: var(--color-tint);
 }
 
 /* Small neutral control (e.g. pause animation, clear chat): not a call to action */

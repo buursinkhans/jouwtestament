@@ -2,18 +2,20 @@
 // Footer with four columns (docs/03).
 import { site, canShow, devOnly } from '../../config/site';
 import { voorWieItems, footerMore, footerLegal } from '../../config/navigation';
+import LogoMark from './LogoMark.astro';
+import LogoWordmark from './LogoWordmark.astro';
 
 // Terms are not written yet: only link them in development.
 const legalLinks = footerLegal.filter((item) => devOnly || item.href !== '/voorwaarden');
 
 const shortDescription =
-  'Financieel advies over je nalatenschap, met een instructie voor de notaris en een uitleg voor je nabestaanden.';
+  'Een invulboek en hulpmiddelen om vast te leggen en te bespreken wat belangrijk is voor later.';
 ---
 
 <footer class="site-footer">
   <div class="container footer-grid">
     <div>
-      <p class="footer-name">{site.name}</p>
+      <p class="footer-name"><LogoMark size={32} /><LogoWordmark /></p>
       <p>{site.tagline}</p>
       <p>{shortDescription}</p>
       <p>
@@ -75,6 +77,9 @@ const shortDescription =
   }
 
   .footer-name {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font-weight: 700;
     font-size: var(--fs-h3);
     color: var(--color-ink);

@@ -94,7 +94,7 @@ const questions = [
   data-segment-page={segmentPage}
 >
   <div class="check-intro">
-    <span class="eyebrow">Gratis nalatenschapscheck</span>
+    <span class="eyebrow">Nalatenschapscheck</span>
     <Heading id={id('title')}>Maak je gespreksagenda</Heading>
     <p class="lead">
       Maak een gespreksagenda met vragen voor thuis en voor de notaris.
@@ -144,18 +144,13 @@ const questions = [
     </div>
     <div class="result" hidden tabindex="-1" data-check-result>
       <h3 data-result-title>Jouw persoonlijke actieoverzicht</h3>
-      <div class="action-overview">
-        <section><h4>Dit kun je zelf op orde brengen</h4><ul data-overview="practical"></ul></section>
-        <section><h4>Dit kun je samen bespreken</h4><ul data-overview="home"></ul></section>
-        <section><h4>Dit kun je aan een notaris vragen</h4><ul data-overview="notary"></ul></section>
-      </div>
       <section class="agenda" data-agenda aria-labelledby={id('agenda-title')}>
         <div class="agenda-brand"><LogoMark size={24} /> Helder Nalaten</div>
         <h3 id={id('agenda-title')}>Onze gespreksagenda voor later</h3>
         <p>Je hoeft niet alles in één keer te regelen. Begin met de onderwerpen die voor jullie belangrijk zijn. Met deze vragen kun je samen het gesprek aangaan.</p>
         <label class="agenda-field">Datum (optioneel)<input type="text" data-agenda-date maxlength="40" /></label>
         <div data-agenda-edit></div>
-        <button type="button" class="link-button" data-agenda-add>Voeg een onderwerp toe</button>
+        <button type="button" class="link-button" data-agenda-add>Voeg een punt toe</button>
         <label class="agenda-field">Wat willen we nog uitzoeken?<textarea data-agenda-notes rows="3"></textarea></label>
         <fieldset class="agenda-next">
           <legend>Onze volgende stap</legend>
@@ -211,17 +206,17 @@ const questions = [
   .editorial-check .btn-primary:hover { background: #763027; }
   .editorial-check :is(a, button, input, textarea):focus-visible { outline: 3px solid #183b40; outline-offset: 3px; }
   .error { color: #98382e; }
-  .link-button { text-decoration: underline; color: #183b40; min-height: 44px; cursor: pointer; padding: .35rem .15rem; }
-  .action-overview { display: grid; gap: .8rem; margin-block: 1rem; }
-  .action-overview section, .check-next-links { background: #e9f1ef; border-radius: 10px; padding: .85rem 1rem; }
-  .action-overview ul, .check-next-links ul { padding-inline-start: 1.2rem; }
+  .link-button { border: 0; background: none; font: inherit; text-decoration: underline;color: #183b40; min-height: 44px; cursor: pointer; padding: .35rem .15rem; }
+  .check-next-links { background: #e9f1ef; border-radius: 10px; padding: .85rem 1rem; }
+  .check-next-links ul { padding-inline-start: 1.2rem; }
   .agenda { margin-block: 1rem; }
   .agenda-brand { display: flex; align-items: center; gap: .5rem; font-weight: 700; }
   .agenda-field { display: grid; gap: .3rem; margin-block: .65rem; font-weight: 650; }
-  .agenda-field :is(input, textarea), .agenda :global(.agenda-input) { display: block; width: 100%; border: 1px solid #738c85; border-radius: 6px; padding: .5rem; }
-  .agenda :global(.agenda-row) { margin-block: .6rem; }
-  .agenda :global(.agenda-row label) { display: block; font-weight: 650; }
-  .agenda :global(.agenda-row button) { min-height: 44px; text-decoration: underline; cursor: pointer; }
+  .agenda-field :is(input, textarea), .agenda :global(.agenda-input) { display: block; width: 100%; font: inherit; font-weight: 400; border: 1px solid #738c85; border-radius: 6px; padding: .5rem; }
+  .agenda :global(h4) { margin: 1.4rem 0 .4rem; }
+  .agenda :global(.agenda-row) { display: flex; align-items: flex-start; gap: .25rem; margin-block: .5rem; }
+  .agenda :global(.agenda-input) { flex: 1; min-width: 0; resize: none; overflow: hidden; line-height: 1.45; }
+  .agenda :global(.agenda-row button) { flex: none; width: 44px; height: 44px; border: 0; background: none; color: var(--color-muted); font-size: 1.5rem; cursor: pointer; }
   .agenda-next { margin-top: 1rem; }
   .check-next-links { margin-block: 1rem; }
   .agenda-print { display: none; white-space: pre-wrap; overflow-wrap: anywhere; }

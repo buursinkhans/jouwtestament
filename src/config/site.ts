@@ -1,7 +1,7 @@
 // Brand, contact and domains (docs/01, docs/10). Never hard-code these in components.
 export const site = {
   name: 'Helder Nalaten',
-  tagline: 'Regel het nu, voor de mensen van wie je houdt.',
+  tagline: 'Regel het nu. Maak het later makkelijker.',
   // heldernalaten.nl bought 2026-09-29 (owner). jouwtestament.nl redirects to /testament with
   // utm_source=jouwtestament (docs/01); the redirect lives in netlify.toml.
   url: 'https://heldernalaten.nl',
