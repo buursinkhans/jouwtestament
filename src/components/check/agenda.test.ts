@@ -21,8 +21,28 @@ test('a blended family with minors gets questions about both the family and guar
   const agenda = getAgenda({ situation: 'cohabiting', children: 'blended', minors: 'yes', home: 'yes', documents: 'nothing' });
   assert.match(agenda.home.join(' '), /stiefkinderen/);
   assert.match(agenda.notary.join(' '), /voogd/);
-  assert.equal(agenda.home.length, 3);
-  assert.equal(agenda.notary.length, 3);
+  assert.equal(agenda.home.length, 4);
+  assert.equal(agenda.notary.length, 4);
+});
+
+test('no combination of answers drops the partner, guardian or blended family question', () => {
+  for (const situation of ['married', 'cohabiting', 'single'] as const)
+    for (const children of ['joint', 'blended', 'none'] as const)
+      for (const minors of ['yes', 'no'] as const)
+        for (const home of ['yes', 'no'] as const)
+          for (const documents of ['both', 'will_only', 'nothing', 'unknown'] as const)
+            for (const goal of [undefined, 'review'] as const) {
+              const answers = { situation, children, home, documents, ...(children === 'none' ? {} : { minors }) };
+              const plan = getActionOverview(answers, goal);
+              const label = JSON.stringify({ answers, goal });
+              if (situation === 'cohabiting') {
+                assert.match(plan.home.join(' '), /mijn partner en ik/, label);
+                assert.match(plan.notary.join(' '), /partner erft/, label);
+              }
+              if (children === 'blended') assert.match(plan.home.join(' '), /stiefkinderen/, label);
+              if (children !== 'none' && minors === 'yes') assert.match(plan.notary.join(' '), /voogd/, label);
+              assert.equal(new Set(plan.notary).size, plan.notary.length, label);
+            }
 });
 
 test('practical overview for a renter without children avoids assumptions about a house or children', () => {

@@ -35,7 +35,7 @@ export const GET: APIRoute = () => {
     `- [Tips](${url('/tips')}): 12 dingen over je nalatenschap waar bijna niemand aan denkt`,
     `- [Veelgestelde vragen](${url('/veelgestelde-vragen')})`,
     `- [Over ons](${url('/over-ons')})`,
-    `- [Gratis nalatenschapscheck](${url('/check')})`,
+    `- [Nalatenschapscheck](${url('/check')})`,
     '',
   ];
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

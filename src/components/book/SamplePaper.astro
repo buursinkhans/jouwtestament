@@ -1,0 +1,61 @@
+---
+// One readable concept page of the booklet. `filled` shows fictitious handwritten entries.
+import type { SamplePage } from '../../data/bookSamples';
+
+interface Props {
+  page: SamplePage;
+  filled?: string[]; // one entry per field, empty string leaves the lines blank
+  compact?: boolean; // hero: title and fields only
+}
+const { page, filled = [], compact = false } = Astro.props;
+---
+
+<article class:list={['sample-paper', { 'sample-compact': compact }]}>
+  <p class="sample-label">Helder Nalaten · Voorbeeldpagina</p>
+  <h3>{page.title}</h3>
+  {!compact && <p>{page.info}</p>}
+  {page.fields.map((label, index) => (
+    <div class="sample-field">
+      <strong>{label}</strong>
+      <div class:list={['writing-lines', { 'writing-lines-long': page.long && index === 1 }]}>
+        {filled[index] && <span class="handwriting">{filled[index]}</span>}
+      </div>
+    </div>
+  ))}
+</article>
+
+<style>
+  .sample-paper {
+    background: #fffdf9;
+    border: 1px solid var(--color-border);
+    border-radius: 4px;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    min-width: 0;
+    box-shadow: var(--shadow-card);
+  }
+  h3 {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    margin-bottom: .5rem;
+  }
+  .sample-label { font-size: .8rem; color: var(--color-muted); margin-bottom: .5rem; }
+  .sample-field { margin-top: .75rem; }
+  .sample-field strong { display: block; font-size: .9rem; line-height: 1.4; }
+  /* min-height: a handwritten entry that wraps makes the field grow instead of overlapping */
+  .writing-lines {
+    min-height: 3.4rem;
+    background: repeating-linear-gradient(transparent 0 1.64rem, #a9b8b3 1.64rem 1.7rem);
+  }
+  .writing-lines-long { min-height: 10.2rem; }
+  .handwriting {
+    display: block;
+    font-family: var(--font-heading);
+    font-style: italic;
+    color: #254e8a;
+    line-height: 1.7rem;
+  }
+  .sample-compact { padding: 1rem; }
+  .sample-compact h3 { font-size: 1.02rem; }
+  .sample-compact .sample-field { margin-top: .5rem; }
+  .sample-compact .writing-lines { min-height: 1.7rem; }
+</style>

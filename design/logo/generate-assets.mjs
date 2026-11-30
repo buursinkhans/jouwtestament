@@ -1,29 +1,42 @@
-// Brand assets from logo option A ("Heldere lijn", chosen by the owner 2026-09-30).
+// Brand assets from the logo "Twee bladen" (chosen by the owner 2026-11-30).
 // Writes favicon.svg, favicon.ico, apple-touch-icon.png, logo.png and og-image.png to public/.
-// Run after changing the mark: node design/logo/generate-assets.mjs
+// Run from the project root after changing the mark: node design/logo/generate-assets.mjs
+// The share image is rendered with Chrome so it uses the site fonts. Set CHROME_PATH if
+// Chrome is installed somewhere else.
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import sharp from 'sharp';
 
-const GREEN = '#1f3d36', ACCENT = '#a8552b', INK = '#141c1a', MUTED = '#5d6865';
-const FONT = "Inter, 'Segoe UI', Arial, sans-serif";
+const INK = '#15363a', ACCENT = '#a33f2b', PAPER = '#f7f2ea', MUTED = '#4d6360';
+const CHROME = process.env.CHROME_PATH ?? 'C:/Program Files/Google/Chrome/Application/chrome.exe';
 
 // Keep in sync with src/components/layout/LogoMark.astro
-const mark = (rx = 28) => `<rect width="120" height="120" rx="${rx}" fill="${GREEN}"/>
-  <path d="M32 30v60M32 60h26M58 30v60" stroke="#fff" stroke-width="11" stroke-linecap="round"/>
-  <path d="M58 60h32" stroke="${ACCENT}" stroke-width="11" stroke-linecap="round"/>`;
-const svg = (body, w = 120, h = 120, vb = '0 0 120 120') =>
-  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${w}" height="${h}">${body}</svg>`;
+const mark = `<path d="M46 90C22 90 8 74 8 48V38C30 38 46 55 46 78Z" fill="${INK}"/>
+  <path d="M54 90V50C54 26 69 10 92 10V44C92 72 77 90 54 90Z" fill="${ACCENT}"/>`;
 
-const png = (s, size) => sharp(Buffer.from(s)).resize(size, size).png().toBuffer();
+// Icons get a light background, so the dark leaf stays visible on dark browser tabs.
+const icon = (radius, scale) => {
+  const offset = (100 - 100 * scale) / 2;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="512" height="512">
+  <rect width="100" height="100" rx="${radius}" fill="${PAPER}"/>
+  <g transform="translate(${offset} ${offset}) scale(${scale})">${mark}</g>
+</svg>
+`;
+};
 
-fs.writeFileSync('public/favicon.svg', svg(mark()));
-// iOS rounds the corners itself: square background
-fs.writeFileSync('public/apple-touch-icon.png', await png(svg(mark(0)), 180));
-fs.writeFileSync('public/logo.png', await png(svg(mark()), 512));
+const png = (svg, size) => sharp(Buffer.from(svg)).resize(size, size).png().toBuffer();
+
+fs.writeFileSync('public/favicon.svg', icon(22, 0.92));
+// iOS rounds the corners itself: square background and more room around the mark
+fs.writeFileSync('public/apple-touch-icon.png', await png(icon(0, 0.76), 180));
+fs.writeFileSync('public/logo.png', await png(icon(22, 0.8), 512));
 
 // favicon.ico with PNG-encoded images (16, 32, 48)
 const sizes = [16, 32, 48];
-const images = await Promise.all(sizes.map((s) => png(svg(mark()), s)));
+const images = await Promise.all(sizes.map((s) => png(icon(22, 0.96), s)));
 const header = Buffer.alloc(6 + 16 * sizes.length);
 header.writeUInt16LE(0, 0);
 header.writeUInt16LE(1, 2);
@@ -42,11 +55,26 @@ sizes.forEach((s, i) => {
 fs.writeFileSync('public/favicon.ico', Buffer.concat([header, ...images]));
 
 // Share image 1200x630
-const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
-  <rect width="1200" height="630" fill="#ffffff"/>
-  <g transform="translate(96 150) scale(1.1)">${mark()}</g>
-  <text x="96" y="390" font-family="${FONT}" font-size="96" font-weight="700" letter-spacing="-1" fill="${INK}">Helder Nalaten</text>
-  <text x="96" y="460" font-family="${FONT}" font-size="40" fill="${MUTED}">Regel het nu, voor de mensen van wie je houdt.</text>
-  <text x="96" y="560" font-family="${FONT}" font-size="30" fill="${GREEN}">heldernalaten.nl</text>
-</svg>`;
-await sharp(Buffer.from(og)).png().toFile('public/og-image.png');
+const font = (name) => fs.readFileSync(`public/home-editorial/${name}`).toString('base64');
+const html = `<!doctype html><meta charset="utf-8"><style>
+@font-face { font-family: Jakarta; src: url(data:font/woff2;base64,${font('jakarta.woff2')}); font-weight: 400 800; }
+body { margin: 0; width: 1200px; height: 630px; background: ${PAPER}; color: ${INK}; font-family: Jakarta; overflow: hidden; }
+main { padding: 130px 96px 0; }
+.logo { display: flex; align-items: center; gap: 36px; font-size: 104px; font-weight: 500; letter-spacing: -.035em; line-height: 1; }
+b { font-weight: 800; }
+.slogan { margin: 64px 0 0; font-size: 44px; color: ${MUTED}; }
+.domain { margin: 72px 0 0; font-size: 30px; font-weight: 700; }
+</style><main>
+<div class="logo"><svg viewBox="4 6 92 88" width="150" height="144">${mark}</svg><span>helder <b>nalaten</b></span></div>
+<p class="slogan">Regel het nu. Maak het later makkelijker.</p>
+<p class="domain">heldernalaten.nl</p>
+</main>`;
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'hn-og-'));
+const page = path.join(tmp, 'og.html');
+fs.writeFileSync(page, html);
+execFileSync(CHROME, [
+  '--headless=new', '--disable-gpu', '--hide-scrollbars', `--user-data-dir=${path.join(tmp, 'profile')}`,
+  '--window-size=1200,630', '--virtual-time-budget=3000',
+  `--screenshot=${path.resolve('public/og-image.png')}`, pathToFileURL(page).href,
+], { stdio: 'ignore' });
+console.log('brand assets written to public/');

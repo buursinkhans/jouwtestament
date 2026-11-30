@@ -1,116 +1,179 @@
 ---
-import { writingEnabled, writingPath } from '../lib/writing-options';
+// Homepage: the booklet leads (owner 2026-11-30). One choice in the hero, a look
+// inside, then the interest poll. The check stays in the menu and at the end of the page.
 import Layout from '../layouts/Layout.astro';
 import Faq from '../components/content/Faq.astro';
-import '../styles/home-editorial.css';
+import BookCover from '../components/book/BookCover.astro';
+import SamplePaper from '../components/book/SamplePaper.astro';
+import InterestPoll from '../components/book/InterestPoll.astro';
+import { sampleGroups } from '../data/bookSamples';
+import { bookTitle, bookFormsEnabled, bookPath } from '../config/book';
+import { cta, bookCta } from '../config/navigation';
 
-const ways = [
-  { title: 'Ontdek wat je moet regelen', text: 'Doe de gratis check en zie welke onderwerpen aandacht verdienen.' },
-  { title: 'Bespreek wat belangrijk is', text: 'Praat met je partner, ouders of kinderen over later.' },
-  { title: 'Leg belangrijke informatie vast', text: 'Maak duidelijk waar je rekeningen, polissen, papieren en wensen te vinden zijn.' },
+const [banks, family, , guide] = sampleGroups;
+
+const questions = [
+  { quote: 'Waar ligt die polis?', text: 'Niemand weet bij welke verzekeraar je zit.' },
+  { quote: 'Wat wilde je met het huis?', text: 'Iedereen denkt iets anders te weten.' },
+  { quote: 'Wie moeten we bellen?', text: 'De namen staan alleen in jouw hoofd.' },
 ];
-const bookTopics = ['Waar vind je alles?', 'Wat willen we bespreken?', 'Wat moeten nabestaanden weten?'];
-const steps = [
-  { title: 'Ontdek', text: 'Gebruik de gratis check om te zien wat aandacht verdient.' },
-  { title: 'Bespreek', text: 'Praat met je familie over wat jullie belangrijk vinden.' },
-  { title: 'Leg vast', text: 'Zet praktische informatie en persoonlijke wensen op papier. Voor een testament ga je naar de notaris.' },
+
+const parts = [
+  { title: 'Waar vind je alles?', text: 'Banken, verzekeringen, pensioen, woning en contactpersonen.' },
+  { title: 'Wat willen we bespreken?', text: 'Het huis, schenkingen, dierbare spullen en je wensen.' },
+  { title: 'Wat moeten nabestaanden weten?', text: 'Wie kan helpen, waar de documenten liggen en je uitvaartwensen.' },
 ];
+
 const faq = [
-  { question: 'Is de gratis check echt gratis?', answer: 'Ja. Je kunt de check invullen en je gespreksagenda kopiëren of printen zonder account of betaling.' },
-  { question: 'Kan ik Helder Nalaten gebruiken zonder testament?', answer: 'Ja. Je kunt beginnen met de check en de vragen meenemen naar een gesprek thuis.' },
-  { question: 'Wat is het verschil tussen het invulboek en een testament?', answer: 'Het invulboek wijst je naasten de weg naar praktische informatie en persoonlijke wensen. Een testament is een officiële akte die je bij de notaris laat maken.' },
-  { question: 'Moet ik mijn persoonlijke informatie online opslaan?', answer: 'Voor de gespreksagenda is dat niet nodig. Je kunt de agenda printen en thuis bewaren.' },
-  { question: 'Wanneer heb ik een notaris nodig?', answer: 'Voor het opstellen of wijzigen van een testament ga je naar de notaris. Je kunt de vragen uit de check meenemen naar dat gesprek.' },
+  { question: 'Is het boek al te koop?', answer: 'Nog niet. Het boek is in ontwikkeling. Je kunt de voorbeeldpagina’s al bekijken.' },
+  ...(bookFormsEnabled
+    ? [{ question: 'Wat kost reserveren?', answer: 'Niets. Je betaalt niet en zit nergens aan vast.' }]
+    : []),
+  { question: 'Schrijf ik wachtwoorden op?', answer: 'Nee. Je noteert waar iets te vinden is, geen wachtwoorden, pincodes of BSN.' },
+  { question: 'Vervangt het boek een testament?', answer: 'Nee. Een testament maak je bij de notaris.' },
+  { question: 'Wat is de check?', answer: 'Je beantwoordt een paar vragen en krijgt een gespreksagenda voor thuis en voor de notaris. Een account is niet nodig.' },
 ];
 ---
 
-<Layout title="Je nalatenschap voorbereiden en bespreken" description="Ontdek met de gratis Helder Nalaten Check wat je kunt regelen. Maak een gespreksagenda voor thuis en bereid vragen voor de notaris voor." faqItems={faq} hideStickyCta>
-  <div class="editorial-home">
-    <section class="container home-hero" aria-labelledby="home-title">
-      <div class="home-hero-copy">
-        <h1 id="home-title">Regel het nu. Maakt later makkelijker.</h1>
-        <p>Je weet waarschijnlijk best wat je later wilt nalaten. Maar weten je naasten dat ook? En kunnen ze straks de belangrijkste papieren vinden?</p>
-        <p>Met Helder Nalaten ontdek je wat je kunt regelen, bespreek je wat belangrijk is en leg je alles overzichtelijk vast.</p>
-        <div class="home-actions">
-          <a class="btn-primary" href="/check">Start de gratis check</a>
-          <a href="/invulboek/">Ontdek het invulboek</a>
+<Layout
+  title="Invulboek voor wat je naasten moeten weten"
+  description="Bekijk de voorbeeldpagina’s van het invulboek Als jullie iets moeten regelen: praktische zaken en persoonlijke wensen, stap voor stap op papier."
+  faqItems={faq}
+  stickyCta={bookCta}
+>
+  <div class="home">
+    <section class="container hero" aria-labelledby="home-title">
+      <div class="hero-copy">
+        <h1 id="home-title">In één uur op papier wat belangrijk is.</h1>
+        <p class="intro">We weten dat dit geen makkelijk onderwerp is. Ons boekje helpt je straks stap voor stap, van praktische zaken tot je persoonlijke wensen.</p>
+        <a class="btn-primary" href={bookCta.href} data-main-cta data-home-samples>{bookCta.label}</a>
+      </div>
+      <div class="hero-visual">
+        <picture>
+          <source media="(max-width: 640px)" srcset="/home-editorial/familie-mobiel.webp" />
+          <img src="/home-editorial/familie.webp" alt="Moeder en dochter praten aan de eettafel" width="1536" height="1024" fetchpriority="high" />
+        </picture>
+        <div class="hero-sheets">
+          <SamplePaper page={banks.pages[0]} filled={['Voorbeeldbank', 'Blauwe map']} compact />
+          <SamplePaper page={family.pages[0]} filled={['Eerst samen bespreken']} compact />
         </div>
-        <p class="home-note">Gratis · Geen account nodig</p>
-      </div>
-      <picture>
-        <source media="(max-width: 640px)" srcset="/home-editorial/familie-mobiel.webp" />
-        <img src="/home-editorial/familie.webp" alt="Moeder en dochter praten aan de eettafel" width="1536" height="1024" fetchpriority="high" />
-      </picture>
-    </section>
-
-    <section class="container home-section" aria-labelledby="mogelijkheden">
-      <h2 id="mogelijkheden">Wat kun je met Helder Nalaten?</h2>
-      <div class="home-columns">
-        {ways.map(({ title, text }) => <div class="home-item"><h3>{title}</h3><p>{text}</p></div>)}
       </div>
     </section>
 
-    <section class="home-wash" aria-labelledby="gratis-check">
-      <div class="container home-section home-split">
-        <div><h2 id="gratis-check">Wat levert de gratis check op?</h2>
-          <p>Je krijgt direct aandachtspunten en vragen die passen bij je situatie. Neem ze mee naar het gesprek met je familie of de notaris. Je kunt je agenda kopiëren of printen, zonder account.</p>
-          <a class="btn-primary" href="/check">Start de gratis check</a>
+    <section class="container block" aria-labelledby="probleem-title">
+      <h2 id="probleem-title">Jij weet het. Weten zij het ook?</h2>
+      <p>Stel dat je kinderen of je partner morgen iets voor je moeten regelen.</p>
+      <ul class="quotes">
+        {questions.map(({ quote, text }) => (
+          <li><p class="quote">“{quote}”</p><p>{text}</p></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="wash" aria-labelledby="kijk-title">
+      <div class="container block">
+        <h2 id="kijk-title">Kijk erin</h2>
+        <p>Stap voor stap, in drie delen. Leg het boek op een vaste plek en vertel iemand die je vertrouwt waar dat is.</p>
+        <ol class="parts">
+          {parts.map(({ title, text }) => <li><h3>{title}</h3><p>{text}</p></li>)}
+        </ol>
+        <div class="spread">
+          <SamplePaper page={banks.pages[1]} filled={['Voorbeeldverzekeraar, woonverzekering', 'Map Verzekeringen']} />
+          <SamplePaper page={guide.pages[0]} filled={['1 november', 'Mijn zus']} />
         </div>
-        <div class="home-example"><p class="home-note">Voorbeeldvraag voor thuis</p><blockquote>Wat willen we dat er later met het ouderlijk huis gebeurt?</blockquote><a href="/voor-wie/je-ouders/">Het gesprek met je ouders beginnen</a><p><a href="/check/">Een gesprek met je kinderen voorbereiden</a></p></div>
+        <p class="small">Conceptpagina’s met verzonnen voorbeelden.</p>
+        <a class="btn-primary" href={bookCta.href} data-main-cta data-home-samples>{bookCta.label}</a>
       </div>
     </section>
 
-    <section class="container home-section home-split" id="invulboek" tabindex="-1" aria-labelledby="boek-title">
-      <div><p class="home-note">Papieren invulboek · In ontwikkeling</p><h2 id="boek-title">Als jullie iets moeten regelen</h2>
-        <p>Een invulboek voor thuis. Je schrijft op waar belangrijke informatie ligt, wat je met familie wilt bespreken en wat je aan je naasten wilt meegeven.</p>
-        <a href="/invulboek/">Bekijk het boek en de voorbeeldpagina’s</a>
-        <ul class="home-book-topics">{bookTopics.map(topic => <li>{topic}</li>)}</ul>
+    <section class="container block offer" aria-labelledby="boek-title">
+      <BookCover />
+      <div>
+        <h2 id="boek-title">{bookTitle}</h2>
+        <p>Een invulboek voor thuis.</p>
+        <InterestPoll />
+        {bookFormsEnabled && (
+          <p class="reserve"><a href={`${bookPath}#reserveren`}>Reserveer vrijblijvend</a>, zonder betaling of aankoopverplichting.</p>
+        )}
       </div>
-      <div class="home-cover" aria-hidden="true"><span>Helder Nalaten</span><strong>Als jullie iets<br />moeten regelen</strong><span>Conceptomslag</span></div>
     </section>
 
-    <section class="home-wash" aria-labelledby="woorden-title">
-      <div class="container home-section home-split">
-        <div><p class="home-note">Mijn woorden voor later{!writingEnabled && " · In ontwikkeling"}</p>
-          <h2 id="woorden-title">Soms weet je precies wat je bedoelt. Maar niet hoe je het moet opschrijven.</h2>
-          <p>Een paar steekwoorden kunnen genoeg zijn om iets persoonlijks te vertellen. Met ‘Mijn woorden voor later’ helpen we je om gedachten en wensen in natuurlijke zinnen te verwoorden. Voor jezelf, je partner, je kinderen of andere dierbaren.</p>
-          {writingEnabled && <a href={writingPath}>Probeer de gratis schrijfhulp</a>}
+    <section class="container block rule" aria-labelledby="vragen-title">
+      <h2 id="vragen-title">Veelgestelde vragen</h2>
+      <Faq items={faq} />
+    </section>
+
+    <section class="closing" aria-labelledby="slot-title">
+      <div class="container closing-inner">
+        <h2 id="slot-title">Kijk eerst of het bij je past</h2>
+        <div class="btn-row">
+          <a class="btn-primary" href={bookCta.href} data-main-cta data-home-samples>{bookCta.label}</a>
+          <a class="closing-link" href={cta.href} data-home-check>{cta.label}</a>
         </div>
-        <div class="home-example"><p class="home-note">Fictief voorbeeld</p><p><strong>Steekwoorden</strong> · samen aan tafel, tijd voor elkaar</p><blockquote>Ik hoop dat jullie tijd blijven maken om samen aan tafel te zitten.</blockquote></div>
       </div>
-    </section>
-
-    <section class="container home-section" aria-labelledby="stappen">
-      <h2 id="stappen">Hoe werkt Helder Nalaten?</h2>
-      <ol class="home-columns home-steps">{steps.map(({ title, text }) => <li class="home-item"><h3>{title}</h3><p>{text}</p></li>)}</ol>
-      <a href="/testament/" data-testament-link>Meer over je testament regelen</a>
-    </section>
-
-    <section class="home-wash" aria-labelledby="voorbereiding">
-      <div class="container home-section">
-        <h2 id="voorbereiding">Je wensen verder uitwerken</h2>
-        <div class="home-columns home-columns-two">
-          <div class="home-item"><h3>Digitale voorbereiding</h3><p>Zet in je eigen tempo je wensen op een rij met de digitale assistent.</p><a href="/regel-het-zelf">Bekijk hoe je zelf begint</a></div>
-          <div class="home-item"><h3>Persoonlijke begeleiding</h3><p>Bespreek je situatie en de volgende stappen met een adviseur.</p><a href="/afspraak">Vraag een kennismakingsgesprek aan</a></div>
-        </div>
-        <p>Eventuele notariskosten kunnen apart gelden. <a href="/tarieven">Bekijk de tarieven</a>.</p>
-      </div>
-    </section>
-
-    <section class="container home-section home-split" aria-labelledby="vertrouwen">
-      <div><h2 id="vertrouwen">Jij bepaalt wat je deelt</h2><p>Helder Nalaten helpt je vragen voor thuis en de notaris voor te bereiden. Voor het maken of wijzigen van een testament ga je naar de notaris.</p><a href="/over-ons">Wie zit er achter Helder Nalaten?</a></div>
-      <div><p>Je kunt de agenda uit de gratis check bekijken en printen zonder je contactgegevens in te vullen. Vraag je een afspraak aan, dan gebruiken we de gegevens van je aanvraag om contact met je op te nemen.</p><a href="/privacy">Lees hoe we met je gegevens omgaan</a></div>
-    </section>
-
-    <section class="home-wash" aria-labelledby="vragen">
-      <div class="container home-section"><h2 id="vragen">Veelgestelde vragen</h2><Faq items={faq} /><p class="home-source"><a href="https://www.notaris.nl/testament/testament-opstellen">Bron voor informatie over testamenten: Notaris.nl</a></p></div>
     </section>
   </div>
 </Layout>
 
 <script>
   import { track } from '../lib/analytics';
-  document.querySelectorAll('[data-testament-link]').forEach(link => {
-    link.addEventListener('click', () => track('check_option_testament'));
+  document.querySelectorAll('[data-home-samples]').forEach((link) => {
+    link.addEventListener('click', () => track('home_samples_clicked'));
+  });
+  document.querySelectorAll('[data-home-check]').forEach((link) => {
+    link.addEventListener('click', () => track('home_check_clicked'));
   });
 </script>
+
+<style>
+  h1, h2, h3 { font-family: var(--font-heading); font-weight: 600; }
+  .hero { display: grid; gap: 32px; padding-block: 20px 48px; }
+  .hero h1 { font-size: clamp(2.25rem, 1.3rem + 3.4vw, 3.5rem); line-height: 1.12; letter-spacing: -.03em; margin-bottom: 1.25rem; }
+  .intro { font-size: 1.15rem; max-width: 42ch; margin-bottom: 1.75rem; }
+  .hero-visual img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; }
+  .hero-sheets { display: grid; gap: 12px; margin-top: -24px; padding-inline: 12px; position: relative; }
+
+  .block { padding-block: 48px; }
+  .block > :last-child { margin-bottom: 0; }
+  .rule { border-top: 1px solid var(--color-border); }
+
+  .quotes, .parts { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 24px; }
+  .quote { font-family: var(--font-heading); font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); line-height: 1.25; margin-bottom: 6px; }
+  .quotes p:last-child { color: var(--color-muted); margin: 0; }
+
+  .wash { background: var(--color-tint); }
+  .parts li { border-top: 2px solid var(--color-primary); padding-top: 12px; }
+  .parts h3 { margin-bottom: 4px; }
+  .parts p { margin: 0; }
+  .spread { display: grid; gap: 24px; margin-block: 32px 12px; align-items: start; }
+  .spread + .small { color: var(--color-primary); }
+
+  .offer { display: grid; gap: 32px; align-items: center; }
+  .reserve { margin-top: 16px; }
+
+  .closing { background: var(--color-primary); color: #fff; padding-block: 40px; }
+  .closing h2 { color: #fff; margin: 0; }
+  .closing-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+  .closing-link { display: inline-flex; align-items: center; min-height: 48px; color: #fff; font-weight: 700; }
+  .closing :focus-visible { outline-color: #fff; }
+
+  @media (min-width: 640px) {
+    .hero-sheets { grid-template-columns: 1fr 1fr; align-items: start; }
+    .spread { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (min-width: 768px) {
+    .block { padding-block: 64px; }
+    .quotes, .parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .offer { grid-template-columns: 5fr 7fr; }
+  }
+
+  @media (min-width: 1024px) {
+    .hero { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 56px; align-items: start; padding-block: 32px 72px; }
+    /* cancels the space above the capitals so the headline meets the top of the photo */
+    .hero h1 { margin-top: -.14em; }
+    .hero-sheets { margin-top: -56px; }
+    .hero-sheets > :global(:first-child) { transform: rotate(-1.5deg); }
+    .hero-sheets > :global(:last-child) { transform: rotate(1.5deg); margin-top: 24px; }
+  }
+</style>

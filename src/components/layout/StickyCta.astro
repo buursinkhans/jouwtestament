@@ -1,32 +1,39 @@
 ---
 // Mobile sticky CTA bar (docs/03, docs/04): appears after 30% scroll,
-// hides while a check block is in view. Not rendered on /check and /bedankt.
+// hides while a check block or main button is in view. Not rendered on /check and /bedankt.
+// Pages with main buttons ([data-main-cta]) show the bar once the first one is out of view.
 import { cta } from '../../config/navigation';
+
+const { label = cta.label, href = cta.href } = Astro.props;
 ---
 
 <div class="sticky-cta" data-sticky-cta aria-hidden="true">
-  <a class="btn-primary" href={cta.href} tabindex="-1">{cta.labelLong}</a>
+  <a class="btn-primary" href={href} tabindex="-1">{label}</a>
 </div>
 
 <script>
   const bar = document.querySelector<HTMLElement>('[data-sticky-cta]');
   const link = bar?.querySelector('a');
   let checkVisible = false;
+  const inView = new Set<Element>();
 
   const update = () => {
     if (!bar) return;
     const scrollable = document.documentElement.scrollHeight - window.innerHeight;
     const past30 = scrollable > 0 && window.scrollY / scrollable > 0.3;
-    const show = past30 && !checkVisible;
+    const main = document.querySelector('[data-main-cta]');
+    const passed = main ? main.getBoundingClientRect().bottom < 0 : past30;
+    const show = passed && !checkVisible;
     bar.classList.toggle('is-visible', show);
     bar.setAttribute('aria-hidden', String(!show));
     link?.setAttribute('tabindex', show ? '0' : '-1');
   };
 
-  const checkBlocks = document.querySelectorAll('[data-check-block]');
+  const checkBlocks = document.querySelectorAll('[data-check-block], [data-main-cta]');
   if (checkBlocks.length > 0 && 'IntersectionObserver' in window) {
     const observer = new IntersectionObserver((entries) => {
-      checkVisible = entries.some((entry) => entry.isIntersecting);
+      entries.forEach((entry) => (entry.isIntersecting ? inView.add(entry.target) : inView.delete(entry.target)));
+      checkVisible = inView.size > 0;
       update();
     });
     checkBlocks.forEach((block) => observer.observe(block));

@@ -12,14 +12,14 @@ const { headingLevel: Heading = 'h3' } = Astro.props;
 
 const checkUrl = new URL('/check?utm_source=doorgestuurd&utm_medium=share', site.url).toString();
 // TODO(owner): approve copy (proposal, not yet in docs 05-09)
-const message = `Ik heb de gratis nalatenschapscheck van ${site.name} gedaan. Twee minuten, en je weet of je het goed geregeld hebt: ${checkUrl}`;
+const message = `Ik heb de nalatenschapscheck van ${site.name} gedaan. Je krijgt een gespreksagenda met vragen voor thuis en voor de notaris: ${checkUrl}`;
 const whatsappHref = `https://wa.me/?text=${encodeURIComponent(message)}`;
-const mailHref = `mailto:?subject=${encodeURIComponent('Heb jij het goed geregeld?')}&body=${encodeURIComponent(message)}`;
+const mailHref = `mailto:?subject=${encodeURIComponent('Een gespreksagenda voor later')}&body=${encodeURIComponent(message)}`;
 ---
 
 <div class="share-check" data-share-check data-url={checkUrl}>
   <Heading class="share-title">Ken je iemand die dit ook zou moeten regelen?</Heading>
-  <p>Je ouders, je broer of zus, of je buren? Stuur ze de gratis check. Twee minuten, en ze weten waar ze staan.</p>
+  <p>Je ouders, je broer of zus, of je buren? Stuur ze de check. Dan maken ze hun eigen gespreksagenda.</p>
   <div class="share-buttons">
     <a class="btn-light" href={whatsappHref} target="_blank" rel="noopener" data-share="whatsapp">
       <MessageCircle size={18} aria-hidden="true" /> Stuur via WhatsApp

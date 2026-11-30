@@ -1,64 +1,34 @@
 ---
-// Header with "Voor wie" dropdown (desktop) and full-screen menu (mobile). docs/03, docs/04.
-import { ChevronDown } from '@lucide/astro';
+// Header: the same menu on every page, full-screen on mobile (docs/03).
 import { site } from '../../config/site';
 import LogoMark from './LogoMark.astro';
-import { mainNav, homeNav, voorWieItems, cta } from '../../config/navigation';
+import LogoWordmark from './LogoWordmark.astro';
+import { mainNav, cta } from '../../config/navigation';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const isHome = path === '/';
-const links = isHome ? homeNav : mainNav;
 const isCurrent = (href: string) => {
   const navPath = href.replace(/\/$/, '');
   return path === navPath || path.startsWith(`${navPath}/`);
 };
 ---
 
-<header class:list={["site-header", { "editorial-header": isHome }]} data-header>
+<header class="site-header" data-header>
   <div class="container header-inner">
     <a class="logo" href="/">
       <LogoMark size={40} />
       <span class="logo-text">
-        <span class="logo-name">{site.name}</span>
-        <span class="logo-tagline">{isHome ? 'Regel het nu. Maakt later makkelijker.' : site.tagline}</span>
+        <span class="logo-name"><LogoWordmark /></span>
+        <span class="logo-tagline">{site.tagline}</span>
       </span>
     </a>
 
     <nav class="desktop-nav" aria-label="Hoofdmenu">
-      {!isHome && <div class="nav-dropdown" data-dropdown>
-        <button
-          type="button"
-          class="nav-link dropdown-button"
-          aria-expanded="false"
-          aria-controls="voor-wie-panel"
-          data-dropdown-button
-        >
-          Voor wie <ChevronDown size={18} stroke-width={1.8} aria-hidden="true" />
-        </button>
-        <div id="voor-wie-panel" class="dropdown-panel" hidden data-dropdown-panel>
-          <ul>
-            {voorWieItems.map((item) => (
-              <li>
-                <a class="dropdown-item" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
-                  <span class="item-label">{item.label}</span>
-                  <span class="item-sub">{item.sub}</span>
-                </a>
-              </li>
-            ))}
-            <li>
-              <a class="dropdown-item dropdown-all" href="/voor-wie">
-                <span class="item-label">Alle situaties →</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>}
-      {links.map((item) => (
+      {mainNav.map((item) => (
         <a class="nav-link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
           {item.label}
         </a>
       ))}
-      <a class="btn-primary header-cta" href={cta.href}>{isHome ? 'Start de gratis check' : cta.label}</a>
+      <a class="btn-outline header-cta" href={cta.href}>{cta.label}</a>
     </nav>
 
     <button
@@ -75,82 +45,23 @@ const isCurrent = (href: string) => {
 
   <div id="mobile-menu" class="mobile-menu" hidden data-mobile-menu>
     <nav class="container" aria-label="Mobiel menu">
-      {!isHome && <details class="mobile-group" open={path.startsWith('/voor-wie')}>
-        <summary>Voor wie</summary>
-        <ul>
-          {voorWieItems.map((item) => (
-            <li>
-              <a href={item.href}>
-                <span class="item-label">{item.label}</span>
-                <span class="item-sub">{item.sub}</span>
-              </a>
-            </li>
-          ))}
-          <li><a href="/voor-wie"><span class="item-label">Alle situaties →</span></a></li>
-        </ul>
-      </details>}
       <ul class="mobile-links">
-        {links.map((item) => (
+        {mainNav.map((item) => (
           <li><a href={item.href}>{item.label}</a></li>
         ))}
       </ul>
-      <a class="btn-primary mobile-cta" href={cta.href}>{isHome ? 'Start de gratis check' : cta.label}</a>
+      <a class="btn-outline mobile-cta" href={cta.href}>{cta.label}</a>
     </nav>
   </div>
 </header>
 
 <script>
-  import { track } from '../../lib/analytics';
-
   const header = document.querySelector<HTMLElement>('[data-header]');
   window.addEventListener(
     'scroll',
     () => header?.classList.toggle('is-scrolled', window.scrollY > 4),
     { passive: true }
   );
-
-  // "Voor wie" dropdown: opens on click, closes with Esc and click outside, arrow keys navigate.
-  const dropdown = document.querySelector<HTMLElement>('[data-dropdown]');
-  const button = dropdown?.querySelector<HTMLButtonElement>('[data-dropdown-button]');
-  const panel = dropdown?.querySelector<HTMLElement>('[data-dropdown-panel]');
-  const items = () => Array.from(panel?.querySelectorAll<HTMLAnchorElement>('a') ?? []);
-
-  const setOpen = (open: boolean, focusFirst = false) => {
-    if (!button || !panel) return;
-    button.setAttribute('aria-expanded', String(open));
-    if (open && panel.hidden) track('nav_voor_wie_opened');
-    panel.hidden = !open;
-    if (open && focusFirst) items()[0]?.focus();
-  };
-
-  button?.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
-  button?.addEventListener('keydown', (event) => {
-    if (event.key === 'ArrowDown') {
-      event.preventDefault();
-      setOpen(true, true);
-    }
-  });
-  panel?.addEventListener('keydown', (event) => {
-    const list = items();
-    const index = list.indexOf(document.activeElement as HTMLAnchorElement);
-    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
-      event.preventDefault();
-      const step = event.key === 'ArrowDown' ? 1 : -1;
-      list[(index + step + list.length) % list.length]?.focus();
-    }
-  });
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && button?.getAttribute('aria-expanded') === 'true') {
-      setOpen(false);
-      button.focus();
-    }
-  });
-  document.addEventListener('click', (event) => {
-    if (dropdown && !dropdown.contains(event.target as Node)) setOpen(false);
-  });
-  dropdown?.addEventListener('focusout', (event) => {
-    if (!dropdown.contains(event.relatedTarget as Node)) setOpen(false);
-  });
 
   // Mobile full-screen menu
   const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-button]');
@@ -163,10 +74,6 @@ const isCurrent = (href: string) => {
     menuButton.querySelector('.menu-label')!.textContent = open ? 'Sluiten' : 'Menu';
   };
   menuButton?.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
-  mobileMenu?.querySelector('a[href="/#invulboek"]')?.addEventListener('click', () => {
-    setMenu(false);
-    document.getElementById('invulboek')?.focus({ preventScroll: true });
-  });
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
       setMenu(false);
@@ -211,8 +118,7 @@ const isCurrent = (href: string) => {
   }
 
   .logo-name {
-    font-weight: 700;
-    font-size: var(--fs-h3);
+    font-size: 24px;
     line-height: 1.1;
   }
 
@@ -256,61 +162,6 @@ const isCurrent = (href: string) => {
     color: var(--color-primary);
     text-decoration: underline;
     text-underline-offset: 6px;
-  }
-
-  .dropdown-button[aria-expanded='true'] :global(svg) {
-    transform: rotate(180deg);
-  }
-
-  .nav-dropdown {
-    position: relative;
-  }
-
-  .dropdown-panel {
-    position: absolute;
-    top: calc(100% + 12px);
-    left: -16px;
-    width: 640px;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-small);
-    box-shadow: var(--shadow-card);
-    padding: 12px;
-  }
-
-  .dropdown-panel ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4px;
-  }
-
-  .dropdown-item {
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    padding: 12px 14px;
-    border-radius: var(--radius-input);
-    text-decoration: none;
-  }
-
-  .dropdown-item:hover,
-  .dropdown-item:focus-visible,
-  .dropdown-item[aria-current='page'] {
-    background: var(--color-ground);
-  }
-
-  .item-label {
-    font-size: var(--fs-body);
-    font-weight: 700;
-    color: var(--color-primary);
-  }
-
-  .item-sub {
-    font-size: var(--fs-small);
-    color: var(--color-muted);
   }
 
   .menu-button {
@@ -372,26 +223,10 @@ const isCurrent = (href: string) => {
     display: none;
   }
 
-  .mobile-group summary {
-    font-size: var(--fs-h3);
-    font-weight: 700;
-    color: var(--color-primary);
-    padding: 12px 0;
-    cursor: pointer;
-  }
-
-  .mobile-group ul,
   .mobile-links {
     list-style: none;
     margin: 0;
     padding: 0;
-  }
-
-  .mobile-group a {
-    display: flex;
-    flex-direction: column;
-    padding: 10px 0 10px 16px;
-    text-decoration: none;
   }
 
   .mobile-links {
@@ -425,6 +260,7 @@ const isCurrent = (href: string) => {
 
     .desktop-nav {
       display: flex;
+      white-space: nowrap;
       align-items: center;
       gap: 24px;
     }

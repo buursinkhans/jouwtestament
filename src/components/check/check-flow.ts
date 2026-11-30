@@ -82,11 +82,12 @@ export function initCheck(root: HTMLElement) {
     };
   }
 
-  function list(name: string, items: string[]) {
-    find(`[data-overview="${name}"]`).replaceChildren(...items.map(text =>
-      Object.assign(document.createElement('li'), { textContent: text })
-    ));
+  // A text field grows with its content, so no question is ever cut off.
+  function fit(field: HTMLTextAreaElement) {
+    field.style.height = 'auto';
+    if (field.scrollHeight) field.style.height = `${field.scrollHeight + field.offsetHeight - field.clientHeight}px`;
   }
+  const fitAll = () => edit.querySelectorAll('textarea').forEach(fit);
 
   function edited() {
     once('agenda_edited');
@@ -99,10 +100,10 @@ export function initCheck(root: HTMLElement) {
     const input = document.createElement('textarea');
     input.id = `${root.getAttribute('aria-labelledby')}-entry-${++rowId}`;
     input.className = 'agenda-input';
-    input.rows = 2;
+    input.rows = 1;
     input.value = text;
-    const label = Object.assign(document.createElement('label'), { htmlFor: input.id, textContent: group.dataset.entryLabel });
-    const remove = Object.assign(document.createElement('button'), { type: 'button', textContent: 'Verwijderen' });
+    const label = Object.assign(document.createElement('label'), { htmlFor: input.id, className: 'sr-only', textContent: group.dataset.entryLabel });
+    const remove = Object.assign(document.createElement('button'), { type: 'button', textContent: '×', title: 'Verwijderen' });
     remove.setAttribute('aria-label', `${group.dataset.entryLabel} verwijderen`);
     remove.addEventListener('click', () => {
       const focusTarget = row.nextElementSibling?.querySelector('textarea') ?? row.previousElementSibling?.querySelector('textarea');
@@ -112,13 +113,15 @@ export function initCheck(root: HTMLElement) {
     });
     row.append(label, input, remove);
     group.append(row);
+    input.addEventListener('input', () => fit(input));
+    fit(input);
     if (moveFocus) input.focus();
   }
 
   const groupLabels = [
-    ['topics', 'Waar willen we het over hebben?', 'Onderwerp'],
-    ['home', 'Vragen voor ons gesprek', 'Gespreksvraag'],
-    ['notary', 'Wat nemen we mee naar de notaris?', 'Vraag voor de notaris'],
+    ['topics', 'Zelf op orde brengen', 'Punt'],
+    ['home', 'Samen bespreken', 'Gespreksvraag'],
+    ['notary', 'Aan de notaris vragen', 'Vraag voor de notaris'],
   ] as const;
   const groups = new Map(groupLabels.map(([key, heading, label]) => {
     const section = document.createElement('section');
@@ -132,7 +135,7 @@ export function initCheck(root: HTMLElement) {
     const key = JSON.stringify(plan);
     if (key === previousPlan) return;
     previousPlan = key;
-    const data = { topics: plan.practical.map(item => item.topic), home: plan.home, notary: plan.notary };
+    const data = { topics: plan.practical.map(item => item.text), home: plan.home, notary: plan.notary };
     for (const [group, section] of groups) {
       section.querySelectorAll('.agenda-row').forEach(row => row.remove());
       for (const item of data[group]) addRow(section, item);
@@ -142,16 +145,17 @@ export function initCheck(root: HTMLElement) {
   function agendaText() {
     const field = (name: string) => find<HTMLInputElement | HTMLTextAreaElement>(`[data-agenda-${name}]`).value.trim();
     const blank = '________________________________________________';
+    const heading = (key: typeof groupLabels[number][0]) => groups.get(key)!.querySelector('h4')!.textContent!;
     const entries = (key: typeof groupLabels[number][0]) =>
       Array.from(groups.get(key)!.querySelectorAll('textarea'), input => input.value.trim()).filter(Boolean).map(line => '• ' + line);
     return [
       'Onze gespreksagenda voor later',
       'Datum: ' + (field('date') || blank),
       'Je hoeft niet alles in één keer te regelen. Begin met de onderwerpen die voor jullie belangrijk zijn. Met deze vragen kun je samen het gesprek aangaan.',
-      groupLabels[0][1], ...entries('topics'), '',
-      groupLabels[1][1], ...entries('home'), '',
+      heading('topics'), ...entries('topics'), '',
+      heading('home'), ...entries('home'), '',
       'Wat willen we nog uitzoeken?', ...(field('notes') ? [field('notes')] : [blank, blank]), '',
-      groupLabels[2][1], ...entries('notary'), '',
+      heading('notary'), ...entries('notary'), '',
       'Onze volgende stap',
       'Wat: ' + (field('step') || blank),
       'Wie: ' + (field('who') || blank),
@@ -185,10 +189,9 @@ export function initCheck(root: HTMLElement) {
 
     answers = parents() ? undefined : readAnswers();
     const plan = getActionOverview(answers, parents() ? undefined : value('goal') as AgendaGoal);
-    list('practical', plan.practical.map(item => item.text));
-    list('home', plan.home);
-    list('notary', plan.notary);
     populateAgenda(plan);
+    // Parents decide for themselves, so their child gets a starting point instead of a to-do list.
+    groups.get('topics')!.querySelector('h4')!.textContent = parents() ? 'Hier kun je mee beginnen' : groupLabels[0][1];
     find('[data-result-title]').textContent = parents() ? 'Hoe begin je met je ouders over later?' : 'Jouw persoonlijke actieoverzicht';
     for (const set of [route, ...questionSets]) set.hidden = true;
     parentsIntro.hidden = true;
@@ -196,6 +199,7 @@ export function initCheck(root: HTMLElement) {
     actions.hidden = true;
     find('[data-parents-next]').hidden = !parents();
     result.hidden = false;
+    fitAll();
     result.focus();
     once('check_completed');
     if (!agendaObserver) once('agenda_viewed');
@@ -267,6 +271,7 @@ export function initCheck(root: HTMLElement) {
     status.textContent = '';
     changeAnswers();
   });
+  window.addEventListener('resize', fitAll);
   const agendaObserver = typeof IntersectionObserver === 'function' ? new IntersectionObserver(entries => {
     if (entries.some(entry => entry.isIntersecting)) once('agenda_viewed');
   }) : undefined;

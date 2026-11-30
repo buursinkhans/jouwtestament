@@ -34,8 +34,8 @@ function startMessage(checkAnswers: unknown): string {
     checkAnswers && typeof checkAnswers === 'object' ? (checkAnswers as Record<string, string>) : undefined;
   const described = describeCheckAnswers(answers);
   return described
-    ? `[Start van het gesprek] De gebruiker komt van de gratis check. Uitkomst van de check: ${described}. Begin het gesprek.`
-    : '[Start van het gesprek] De gebruiker heeft de gratis check niet gedaan. Begin het gesprek.';
+    ? `[Start van het gesprek] De gebruiker komt van de check. Uitkomst van de check: ${described}. Begin het gesprek.`
+    : '[Start van het gesprek] De gebruiker heeft de check niet gedaan. Begin het gesprek.';
 }
 
 export default async (req: Request): Promise<Response> => {

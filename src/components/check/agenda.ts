@@ -18,6 +18,11 @@ export function getAgenda(answers?: Partial<Answers>) {
 
   const home = [];
   const notary = [];
+  // Unmarried partners come first: this question must never drop off a full agenda.
+  if (answers.situation === 'cohabiting') {
+    home.push('Welke afspraken willen mijn partner en ik maken voor als een van ons overlijdt?');
+    notary.push('Hoe kan ik regelen dat mijn partner erft als ik dat wil?');
+  }
   if (answers.home === 'yes') {
     home.push('Wat wil ik dat er later met mijn huis gebeurt?');
     notary.push('Welke mogelijkheden zijn er als iemand in mijn huis wil blijven wonen of het wil overnemen?');
@@ -35,15 +40,13 @@ export function getAgenda(answers?: Partial<Answers>) {
       : 'Welke wensen wil ik nu al met mijn kinderen bespreken?');
     notary.push('Hoe kan ik vastleggen of eerdere schenkingen of familieleningen meetellen, als die er zijn?');
   }
-  if (answers.situation === 'cohabiting' && home.length < 2) {
-    home.push('Welke afspraken willen mijn partner en ik maken voor als een van ons overlijdt?');
-    notary.push('Hoe kan ik regelen dat mijn partner erft als ik dat wil?');
-  }
   home.push('Wie wil ik vragen om later zaken te regelen, en waar bewaar ik mijn documenten?');
   notary.push(answers.documents === 'both' || answers.documents === 'will_only'
     ? 'Past mijn bestaande testament nog bij mijn situatie en wensen?'
     : 'Welke afspraken kan ik vastleggen en welke documenten passen daarbij?');
-  return { home: home.slice(0, 3), notary: notary.slice(0, 3) };
+  // Four places fit every specific question (partner, house, blended family, children).
+  // The general closing question is the only one that can drop off.
+  return { home: home.slice(0, 4), notary: notary.slice(0, 4) };
 }
 
 export type AgendaGoal = 'documents' | 'conversation' | 'wishes' | 'review' | 'help';
@@ -63,7 +66,7 @@ export function getActionOverview(answers?: Partial<Answers>, goal?: AgendaGoal)
     ],
     home,
     notary: goal === 'review' && answers?.documents !== 'both' && answers?.documents !== 'will_only'
-      ? ['Welke afspraken heb ik al vastgelegd en welke wil ik laten nakijken?', ...notary].slice(0, 3)
+      ? ['Welke afspraken heb ik al vastgelegd en welke wil ik laten nakijken?', ...notary]
       : notary,
   };
 }
