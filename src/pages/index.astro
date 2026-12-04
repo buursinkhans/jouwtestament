@@ -17,12 +17,6 @@ import '../styles/book-validation.css';
 
 const [banks, , message] = sampleGroups;
 
-const questions = [
-  { quote: 'Waar ligt die polis?', text: 'En bij welke verzekeraar zit je eigenlijk?' },
-  { quote: 'Wat wilde je met het huis?', text: 'Je kinderen herinneren het zich allemaal anders.' },
-  { quote: 'Wie moeten we bellen?', text: 'De namen staan alleen in jouw hoofd.' },
-];
-
 const faq = [
   { question: 'Is het boekje al te koop?', answer: 'Nog niet. Het boekje is in ontwikkeling. Je kunt de voorbeeldpagina’s al bekijken.' },
   ...(bookFormsEnabled
@@ -45,7 +39,7 @@ const faq = [
     <section class="container hero" aria-labelledby="home-title">
       <div>
         <h1 id="home-title">Schrijf het op. In potlood.</h1>
-        <p class="intro">Een invulboekje voor thuis: waar alles te vinden is en wat jij wilt. In potlood, want je mag van gedachten veranderen.</p>
+        <p class="intro">Een invulboekje voor thuis. Je noteert waar je zaken lopen en wat je wensen zijn. Met potlood kun je dat later aanpassen.</p>
         <p><strong>Indicatieve testprijs {bookVariants.single.price}.</strong> {bookFormsEnabled ? 'Reserveren kost niets.' : 'Het boekje is in ontwikkeling.'}</p>
         <div class="btn-row">
           <a class="btn-primary" href={headerCta.href} data-main-cta data-book-cta>{headerCta.label}</a>
@@ -57,13 +51,8 @@ const faq = [
 
     <section class="wash" aria-labelledby="probleem-title">
       <div class="container block">
-        <h2 id="probleem-title">Jij weet het. Weten zij het ook?</h2>
-        <p>Stel dat je kinderen of je partner morgen iets voor je moeten regelen.</p>
-        <ul class="cols">
-          {questions.map(({ quote, text }) => (
-            <li><p class="quote">“{quote}”</p><p>{text}</p></li>
-          ))}
-        </ul>
+        <h2 id="probleem-title">Voor je partner en kinderen</h2>
+        <p>Als zij iets voor je moeten regelen, zoeken ze je verzekeringen, je bankzaken en de mensen die ze kunnen bellen. In het boekje staat dat bij elkaar.</p>
         <picture>
           <source media="(max-width: 640px)" srcset="/home-editorial/familie-mobiel.webp" />
           <img class="photo" src="/home-editorial/familie.webp" alt="Moeder en dochter praten aan de eettafel" width="1536" height="1024" loading="lazy" />
@@ -72,11 +61,11 @@ const faq = [
     </section>
 
     <section class="container block" aria-labelledby="delen-title">
-      <h2 id="delen-title">Eén boekje, drie delen</h2>
+      <h2 id="delen-title">Wat staat erin</h2>
       <ol class="cols parts">
         <li>
           <h3>1. Hoe werkt nalatenschap?</h3>
-          <p>Praktische uitleg, zodat je weet wat je regelt. Aan dit deel werken we nog.</p>
+          <p>Praktische uitleg over erven en regelen. Aan dit deel werken we nog.</p>
         </li>
         <li>
           <h3>2. Waar vind je alles?</h3>
@@ -84,7 +73,7 @@ const faq = [
           <SamplePaper page={banks.pages[0]} filled={['Voorbeeldbank', 'Blauwe map']} compact />
         </li>
         <li>
-          <h3>3. Wat wil je eigenlijk?</h3>
+          <h3>3. Wat wil je?</h3>
           <p>Je wensen en wat je wilt meegeven, in je eigen woorden.</p>
           <SamplePaper page={message.pages[0]} compact />
         </li>
@@ -94,18 +83,18 @@ const faq = [
 
     <section class="wash" aria-labelledby="papier-title">
       <div class="container block">
-        <h2 id="papier-title">Waarom op papier?</h2>
+        <h2 id="papier-title">Op papier</h2>
         <ul class="cols">
           <li><h3>Thuis bewaard</h3><p>Je legt het weg op een veilige plek en vertelt iemand die je vertrouwt waar die is.</p></li>
-          <li><h3>Geen wachtwoorden</h3><p>Geen account dat verloopt en niets om opnieuw in te stellen.</p></li>
-          <li><h3>Makkelijk aan te passen</h3><p>Gum uit wat niet meer klopt en schrijf het opnieuw op.</p></li>
+          <li><h3>Geen wachtwoorden</h3><p>Je hebt geen account nodig om het later terug te lezen.</p></li>
+          <li><h3>Makkelijk aan te passen</h3><p>Klopt iets niet meer, dan gum je het uit.</p></li>
         </ul>
       </div>
     </section>
 
     <section class="container block" aria-labelledby="schrijf-title">
-      <h2 id="schrijf-title">Lastig om op te schrijven?</h2>
-      <p>Geef een paar steekwoorden en de schrijfhulp doet een tekstvoorstel. Dat neem je in potlood over in je boekje.</p>
+      <h2 id="schrijf-title">Hulp bij je eigen woorden</h2>
+      <p>Opschrijven wat je wilt is vaak het lastigste. Je typt een paar steekwoorden, de schrijfhulp maakt een voorstel en jij neemt het met potlood over.</p>
       <p>Wij vragen niet wie je bent: geen naam, adres of account. Je woorden gaan voor het schrijven wel naar een AI-dienst, dus laat herkenbare details weg.</p>
       {writingEnabled
         ? <p><a href={writingPath}>Probeer de schrijfhulp</a></p>
@@ -151,22 +140,24 @@ const faq = [
 
 <style>
   h1, h2, h3 { font-family: var(--font-heading); font-weight: 600; }
-  .hero { display: grid; gap: 32px; padding-block: 24px 48px; align-items: center; }
+  .hero { display: grid; gap: 20px; padding-block: 12px 24px; align-items: center; }
   .hero h1 { font-size: clamp(2.25rem, 1.3rem + 3.4vw, 3.5rem); line-height: 1.12; letter-spacing: -.03em; }
   .intro { font-size: 1.15rem; max-width: 42ch; }
   .text-link { color: var(--color-primary); display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; }
-  .block { padding-block: 48px; }
+  .block { padding-block: 24px; }
+  .block h2 { margin: 0 0 8px; }
+  .block h3 { margin: 0 0 4px; }
+  .block p { margin: 0 0 8px; }
   .block > :last-child { margin-bottom: 0; }
   .wash { background: var(--color-tint); }
-  .cols { list-style: none; margin: 24px 0; padding: 0; display: grid; gap: 24px; align-items: start; }
-  .cols li, .two > div { border-top: 2px solid var(--color-primary); padding-top: 12px; }
-  .quote { font-family: var(--font-heading); font-size: clamp(1.4rem, 1.1rem + 1.2vw, 1.9rem); line-height: 1.25; margin-bottom: 6px; }
-  .photo { display: block; width: 100%; max-width: 760px; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; }
+  .cols { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 14px; align-items: start; }
+  .cols li, .two > div { border-top: 2px solid var(--color-primary); padding-top: 8px; }
+  .photo { display: block; width: 100%; max-width: 560px; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; }
   #reserveren, #vragen { scroll-margin-top: 90px; }
   @media (min-width: 768px) {
-    .block { padding-block: 64px; }
+    .block { padding-block: 32px; }
     .cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 56px; padding-block: 40px 72px; }
+    .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; padding-block: 20px 32px; }
   }
 </style>
