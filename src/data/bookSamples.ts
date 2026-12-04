@@ -1,9 +1,9 @@
 // Concept pages of the booklet, shared by the homepage and /invulboek/.
 // All institution names are fictitious.
 export const bookContents = [
-  ['Waar vind je alles?', 'Banken, verzekeringen, beleggingen en pensioen', 'Woning, hypotheek, leningen en vaste lasten', 'Vindplaatsen, notaris en andere contactpersonen'],
-  ['Wat willen we bespreken?', 'Het huis, schenkingen en familieleningen', 'Dierbare spullen, wensen en vragen voor de notaris', 'Mijn woorden voor later'],
-  ['Wat moeten nabestaanden weten?', 'Wie kan helpen en wie informeren we eerst?', 'Belangrijke documenten, instellingen en uitvaartwensen', 'Vragen die nog openstaan'],
+  ['Hoe werkt nalatenschap?', 'Praktische uitleg (in ontwikkeling)'],
+  ['Waar vind je alles?', 'Banken, verzekeringen, beleggingen en pensioen', 'Woning, hypotheek, leningen en vaste lasten', 'Belangrijke documenten, notaris en andere contactpersonen'],
+  ['Wat wil je eigenlijk?', 'Het huis, schenkingen en dierbare spullen', 'Uitvaartwensen en vragen voor de notaris', 'Mijn woorden voor later'],
 ];
 
 export interface SamplePage {

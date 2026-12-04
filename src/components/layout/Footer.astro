@@ -1,7 +1,7 @@
 ---
-// Footer with four columns (docs/03).
+// Footer with three columns (docs/03).
 import { site, canShow, devOnly } from '../../config/site';
-import { voorWieItems, footerMore, footerLegal } from '../../config/navigation';
+import { footerMore, footerLegal } from '../../config/navigation';
 import LogoMark from './LogoMark.astro';
 import LogoWordmark from './LogoWordmark.astro';
 
@@ -21,12 +21,6 @@ const shortDescription =
       <p>
         {canShow(site.contact.email) && <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>}
       </p>
-    </div>
-    <div>
-      <h2>Voor wie</h2>
-      <ul>
-        {voorWieItems.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-      </ul>
     </div>
     <div>
       <h2>Meer</h2>
