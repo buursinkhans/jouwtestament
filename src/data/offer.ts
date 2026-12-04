@@ -39,8 +39,8 @@ export const documents = [
   },
   {
     number: 2 as const,
-    title: 'Heldere uitleg voor je nabestaanden',
-    text: 'In gewone taal: wat je hebt geregeld en waarom. Zo hoeven je naasten niet te raden, juist op het moment dat het zwaar is.',
+    title: 'Uitleg voor je nabestaanden',
+    text: 'In gewone taal: wat je hebt geregeld en waarom. Dan hoeven je naasten niet te raden op een moment dat al zwaar is.',
     bullets: [
       'Wat er geregeld is, en waarom je die keuzes maakte',
       'Wie wat doet na je overlijden',

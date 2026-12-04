@@ -53,7 +53,7 @@ export const tips: Tip[] = [
     short:
       'Erven je minderjarige kinderen van jou, dan beheert de andere ouder dat geld in principe. Na een scheiding is dat vaak je ex. Met een testament kun je iemand anders als beheerder aanwijzen.',
     explanation:
-      'Veel gescheiden ouders zijn hiervan niet op de hoogte. Het gaat niet om wantrouwen, maar om de vraag wie je het beheer het liefst toevertrouwt.',
+      'Veel gescheiden ouders weten dit niet. Een andere beheerder aanwijzen hoeft geen wantrouwen te zijn: je kiest wie je het beheer het liefst toevertrouwt.',
     action: 'Wijs in je testament een beheerder aan die jij kiest.',
     segments: ['jonge-kinderen', 'samengesteld-gezin'],
     related: ['jonge-kinderen', 'voogd'],
@@ -67,7 +67,7 @@ export const tips: Tip[] = [
     short:
       'Een executeur is de persoon die je nalatenschap afwikkelt: rekeningen betalen, bank en instanties regelen en zorgen dat de aangifte erfbelasting wordt gedaan. Zonder executeur moeten alle erfgenamen samen beslissen en tekenen.',
     explanation:
-      'Dat laatste gaat goed zolang iedereen het eens is en snel reageert. In de praktijk vertraagt het vaak, zeker als erfgenamen ver weg wonen of het oneens zijn. Een executeur kan een familielid zijn, maar ook een professional.',
+      'Samen beslissen gaat goed zolang iedereen het eens is en snel reageert. In de praktijk vertraagt het vaak, zeker als erfgenamen ver weg wonen of het oneens zijn. Een executeur kan een familielid zijn, maar ook een professional.',
     action: 'Kies iemand die betrouwbaar is en er tijd voor heeft, en benoem een vervanger.',
     segments: ['55-plus', 'je-ouders'],
     related: ['transparant', 'actueel'],
@@ -81,7 +81,7 @@ export const tips: Tip[] = [
     short:
       'Dat hoeft niet, maar het helpt vaak wel. Keuzes die als verrassing komen, leiden vaker tot onbegrip en discussie dan keuzes die je vooraf hebt uitgelegd.',
     explanation:
-      'Dat geldt vooral bij een ongelijke verdeling, een samengesteld gezin of een ondernemer die het bedrijf aan één kind nalaat. Je hoeft geen bedragen te noemen; de reden achter je keuzes is vaak het belangrijkst. Daarvoor is de uitleg voor je nabestaanden bedoeld.',
+      'Dat geldt vooral bij een ongelijke verdeling, een samengesteld gezin of een ondernemer die het bedrijf aan één kind nalaat. Je hoeft geen bedragen te noemen; de reden achter je keuzes telt vaak het zwaarst. Daarvoor is de uitleg voor je nabestaanden bedoeld.',
     action: 'Bespreek de hoofdlijnen met je naasten, en leg je motivatie op papier vast.',
     segments: ['samengesteld-gezin', 'je-ouders'],
     related: ['executeur', 'hertrouwen'],
@@ -95,7 +95,7 @@ export const tips: Tip[] = [
     short:
       'Bij de wettelijke verdeling krijgt je partner alles en hebben je kinderen een vordering die meestal pas opeisbaar is als ook je partner overlijdt. Trouwt je partner opnieuw, dan kan een deel van het vermogen uiteindelijk bij de nieuwe familie terechtkomen.',
     explanation:
-      'Bovendien groeit de vordering van je kinderen vaak niet mee met bijvoorbeeld de waarde van het huis. Met de juiste bepalingen in je testament kun je je partner goed verzorgd achterlaten én je kinderen beschermen.',
+      'Ook groeit de vordering van je kinderen vaak niet mee met bijvoorbeeld de waarde van het huis. Met de juiste bepalingen in je testament kun je je partner goed verzorgd achterlaten én je kinderen beschermen.',
     action: 'Laat je adviseren over hoe je partner en kinderen allebei beschermd blijven.',
     segments: ['samengesteld-gezin', '55-plus'],
     related: ['transparant', 'uitsluitingsclausule'],
@@ -110,7 +110,7 @@ export const tips: Tip[] = [
     short:
       'Bij huwelijken vanaf 2018 valt een erfenis automatisch buiten de gemeenschap van goederen. Trouwde je kind eerder in gemeenschap van goederen, dan kan bij een scheiding de helft van de erfenis naar de ex gaan. Een uitsluitingsclausule in je testament voorkomt dat.',
     explanation:
-      'Het is een kleine bepaling met groot effect. Ze is ook nuttig als je kind later nog trouwt of samenwoont met een samenlevingscontract.',
+      'De bepaling is kort en kan veel uitmaken. Ze is ook nuttig als je kind later nog trouwt of samenwoont met een samenlevingscontract.',
     action: 'Vraag na hoe je kinderen getrouwd zijn, en neem de clausule op waar nodig.',
     segments: ['55-plus'],
     related: ['hertrouwen', 'actueel'],
@@ -138,7 +138,7 @@ export const tips: Tip[] = [
     short:
       'Getrouwde partners zijn meestal automatisch aangemeld bij het pensioenfonds. Samenwoners vaak niet: dan moet je je partner zelf aanmelden, soms met een samenlevingscontract als bewijs.',
     explanation:
-      'Zonder aanmelding kan je partner na je overlijden een fors inkomen mislopen. Het is een van de meest gemiste punten bij samenwonen.',
+      'Zonder aanmelding kan je partner na je overlijden een fors inkomen mislopen. Samenwoners vergeten dit vaak.',
     action: 'Controleer bij je pensioenfonds of je partner is aangemeld.',
     segments: ['samenwonen'],
     related: ['verzekering', 'jonge-kinderen'],
@@ -166,7 +166,7 @@ export const tips: Tip[] = [
     short:
       'Uitvaartwensen en de verdeling van persoonlijke spullen, zoals sieraden of kleding, kun je vastleggen in een codicil: een handgeschreven, gedateerde en ondertekende verklaring. Daar is geen notaris voor nodig.',
     explanation:
-      'Juist persoonlijke spullen met emotionele waarde leiden verrassend vaak tot discussie. Een codicil maakt je wensen duidelijk, en je kunt het zelf eenvoudig aanpassen.',
+      'Over persoonlijke spullen met emotionele waarde ontstaat vaak discussie. Een codicil maakt je wensen duidelijk, en je kunt het zelf eenvoudig aanpassen.',
     action: 'Schrijf je wensen met de hand op en bewaar het codicil op een plek die je naasten kennen.',
     segments: ['55-plus'],
     related: ['digitaal', 'transparant'],

@@ -14,12 +14,12 @@ export const homeFaq: FaqItem[] = [
   {
     question: 'Is dit alleen voor mensen met veel vermogen?',
     answer:
-      'Nee. Juist met een gewoon huis, spaargeld en pensioen is het belangrijk dat duidelijk is wie wat krijgt. Daarom houden we het betaalbaar.',
+      'Nee. Ook met een gewoon huis, spaargeld en pensioen moet duidelijk zijn wie wat krijgt. Daarom houden we het betaalbaar.',
   },
   {
     question: 'Wat krijg ik voor het advies?',
     answer:
-      'Een adviesgesprek met een professional, een heldere instructie voor de notaris en een duidelijke uitleg voor je nabestaanden.',
+      'Een adviesgesprek met een professional, een instructie voor de notaris en een uitleg voor je nabestaanden.',
   },
   {
     question: 'Moet ik jullie notaris gebruiken?',
@@ -28,7 +28,7 @@ export const homeFaq: FaqItem[] = [
   {
     question: 'Heb ik wel een testament nodig?',
     answer:
-      'Niet altijd. Soms past de wettelijke regeling prima. Juist daarom kijken we eerst naar jouw situatie, en zeggen we het ook als je niets hoeft te regelen.',
+      'Niet altijd. Soms past de wettelijke regeling prima. Daarom kijken we eerst naar jouw situatie. Hoef je niets te regelen, dan zeggen we dat.',
   },
 ];
 

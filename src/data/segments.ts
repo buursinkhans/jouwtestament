@@ -80,7 +80,7 @@ export const segments: Segment[] = [
       {
         question: 'Is een samenlevingscontract genoeg?',
         answer:
-          'Nee. Een samenlevingscontract regelt vooral zaken bij leven en uit elkaar gaan. Om elkaar te laten erven heb je een testament nodig. Samen geven ze de beste bescherming.',
+          'Nee. Een samenlevingscontract regelt vooral zaken bij leven en uit elkaar gaan. Om elkaar te laten erven heb je een testament nodig. Met allebei ben je het best beschermd.',
       },
       {
         question: 'Erft mijn partner als we een kind hebben?',
@@ -90,7 +90,7 @@ export const segments: Segment[] = [
       {
         question: 'Moeten we dan trouwen?',
         answer:
-          'Dat hoeft niet. Met een testament en samenlevingscontract kun je veel regelen. We leggen de verschillen eerlijk naast elkaar.',
+          'Dat hoeft niet. Met een testament en samenlevingscontract kun je veel regelen. We zetten de verschillen voor je naast elkaar.',
       },
     ],
     navLabel: 'We wonen samen',
@@ -202,7 +202,7 @@ export const segments: Segment[] = [
       {
         question: 'Moeten we het met de kinderen bespreken?',
         answer:
-          'Dat hoeft niet, maar het voorkomt veel onbegrip. De uitleg voor je nabestaanden helpt daarbij.',
+          'Dat hoeft niet, maar het voorkomt veel onbegrip. Met de uitleg voor je nabestaanden leg je je keuzes uit.',
       },
     ],
     navLabel: 'We zijn een samengesteld gezin',
@@ -249,7 +249,7 @@ export const segments: Segment[] = [
       {
         question: 'Mijn testament is al 15 jaar oud. Moet ik iets doen?',
         answer:
-          'Laat het checken. Je leven, je vermogen en de regels zijn sindsdien waarschijnlijk veranderd.',
+          'Laat het nakijken. Je leven, je vermogen en de regels zijn sindsdien waarschijnlijk veranderd.',
       },
       {
         question: 'Wat is het verschil tussen een testament en een levenstestament?',
@@ -269,7 +269,7 @@ export const segments: Segment[] = [
     slug: 'je-ouders',
     priority: 5,
     segmentPage: 'je-ouders',
-    tileSub: 'Help ze het te regelen, voordat het te laat is.',
+    tileSub: 'Help ze op tijd met regelen.',
     breadcrumb: 'Je ouders',
     title: 'Erfenis bespreken met je ouders | Helder Nalaten',
     description: 'Hoe begin je over de erfenis met je ouders? Gebruik een openingszin en maak een agenda voor jullie gesprek.',
@@ -301,7 +301,7 @@ export const segments: Segment[] = [
       },
       {
         question: 'Mijn ouders willen er niet over praten. Wat nu?',
-        answer: 'Forceer het niet. Een tip of artikel delen werkt vaak beter dan aandringen.',
+        answer: 'Dring niet aan. Een tip of artikel delen werkt vaak beter.',
       },
       {
         question: 'Wie betaalt het advies?',

@@ -13,8 +13,8 @@ import { cta, bookCta } from '../config/navigation';
 const [banks, family, , guide] = sampleGroups;
 
 const questions = [
-  { quote: 'Waar ligt die polis?', text: 'Niemand weet bij welke verzekeraar je zit.' },
-  { quote: 'Wat wilde je met het huis?', text: 'Iedereen denkt iets anders te weten.' },
+  { quote: 'Waar ligt die polis?', text: 'En bij welke verzekeraar zit je eigenlijk?' },
+  { quote: 'Wat wilde je met het huis?', text: 'Je kinderen herinneren het zich allemaal anders.' },
   { quote: 'Wie moeten we bellen?', text: 'De namen staan alleen in jouw hoofd.' },
 ];
 
@@ -45,7 +45,7 @@ const faq = [
     <section class="container hero" aria-labelledby="home-title">
       <div class="hero-copy">
         <h1 id="home-title">In één uur op papier wat belangrijk is.</h1>
-        <p class="intro">We weten dat dit geen makkelijk onderwerp is. Ons boekje helpt je straks stap voor stap, van praktische zaken tot je persoonlijke wensen.</p>
+        <p class="intro">Geen makkelijk onderwerp. Met ons boekje vul je het straks stap voor stap in: eerst de praktische zaken, daarna je persoonlijke wensen.</p>
         <a class="btn-primary" href={bookCta.href} data-main-cta data-home-samples>{bookCta.label}</a>
       </div>
       <div class="hero-visual">
@@ -73,7 +73,7 @@ const faq = [
     <section class="wash" aria-labelledby="kijk-title">
       <div class="container block">
         <h2 id="kijk-title">Kijk erin</h2>
-        <p>Stap voor stap, in drie delen. Leg het boek op een vaste plek en vertel iemand die je vertrouwt waar dat is.</p>
+        <p>Het boekje heeft drie delen. Geef het een vaste plek en vertel iemand die je vertrouwt waar die is.</p>
         <ol class="parts">
           {parts.map(({ title, text }) => <li><h3>{title}</h3><p>{text}</p></li>)}
         </ol>
@@ -90,7 +90,7 @@ const faq = [
       <BookCover />
       <div>
         <h2 id="boek-title">{bookTitle}</h2>
-        <p>Een invulboek voor thuis.</p>
+        <p>Een invulboekje voor thuis.</p>
         <InterestPoll />
         {bookFormsEnabled && (
           <p class="reserve"><a href={`${bookPath}#reserveren`}>Reserveer vrijblijvend</a>, zonder betaling of aankoopverplichting.</p>

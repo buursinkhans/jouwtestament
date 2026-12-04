@@ -94,7 +94,7 @@ Zes klikbare tegels (5 doelgroepen + "Iets anders"):
 | We hebben jonge kinderen | Wie zorgt er voor hen, en voor hun geld? | `/voor-wie/jonge-kinderen` |
 | We zijn een samengesteld gezin | Bescherm je partner én alle kinderen. | `/voor-wie/samengesteld-gezin` |
 | Ik ben 55-plus en heb een huis | Je woning is je grootste nalatenschap. | `/voor-wie/55-plus` |
-| Ik wil mijn ouders helpen | Help ze het te regelen, voordat het te laat is. | `/voor-wie/je-ouders` |
+| Ik wil mijn ouders helpen | Help ze op tijd met regelen. | `/voor-wie/je-ouders` |
 | Iets anders | Doe de check en zie wat voor jou belangrijk is. | `/check` |
 
 ---
@@ -185,16 +185,16 @@ Herbruikbaar check-blok. Zie `09-nalatenschapscheck.md`.
 Nee. Woon je samen, heb je kinderen of een koophuis, dan is het juist nu belangrijk. De wet regelt dan vaak niet wat jij zou willen.
 
 **Is dit alleen voor mensen met veel vermogen?**
-Nee. Juist met een gewoon huis, spaargeld en pensioen is het belangrijk dat duidelijk is wie wat krijgt. Daarom houden we het betaalbaar.
+Nee. Ook met een gewoon huis, spaargeld en pensioen moet duidelijk zijn wie wat krijgt. Daarom houden we het betaalbaar.
 
 **Wat krijg ik voor het advies?**
-Een adviesgesprek met een professional, een heldere instructie voor de notaris en een duidelijke uitleg voor je nabestaanden.
+Een adviesgesprek met een professional, een instructie voor de notaris en een uitleg voor je nabestaanden.
 
 **Moet ik jullie notaris gebruiken?**
 Nee. Je kiest een notaris uit ons landelijke netwerk (€ 500 per testament, € 800 voor partners) of je eigen notaris. Die krijgt dezelfde instructie.
 
 **Heb ik wel een testament nodig?**
-Niet altijd. Soms past de wettelijke regeling prima. Juist daarom kijken we eerst naar jouw situatie, en zeggen we het ook als je niets hoeft te regelen.
+Niet altijd. Soms past de wettelijke regeling prima. Daarom kijken we eerst naar jouw situatie. Hoef je niets te regelen, dan zeggen we dat.
 
 ---
 
