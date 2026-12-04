@@ -65,7 +65,7 @@
 - **Kaarttekst:** Als je minderjarige kinderen erven, beheert de andere ouder dat geld. Met een testament kun je iemand anders aanwijzen.
 - **H2:** Wie beheert de erfenis van mijn kinderen na een scheiding?
 - **Kort antwoord:** Erven je minderjarige kinderen van jou, dan beheert de andere ouder dat geld in principe. Na een scheiding is dat vaak je ex. Met een testament kun je iemand anders als beheerder aanwijzen.
-- **Toelichting:** Veel gescheiden ouders zijn hiervan niet op de hoogte. Het gaat niet om wantrouwen, maar om de vraag wie je het beheer het liefst toevertrouwt.
+- **Toelichting:** Veel gescheiden ouders weten dit niet. Een andere beheerder aanwijzen hoeft geen wantrouwen te zijn: je kiest wie je het beheer het liefst toevertrouwt.
 - **Wat kun je doen?** Wijs in je testament een beheerder aan die jij kiest.
 
 ### Tip 4 — `executeur`
@@ -74,7 +74,7 @@
 - **Kaarttekst:** Zonder executeur moeten alle erfgenamen samen alles regelen en tekenen.
 - **H2:** Waarom is een executeur zo belangrijk?
 - **Kort antwoord:** Een executeur is de persoon die je nalatenschap afwikkelt: rekeningen betalen, bank en instanties regelen en zorgen dat de aangifte erfbelasting wordt gedaan. Zonder executeur moeten alle erfgenamen samen beslissen en tekenen.
-- **Toelichting:** Dat laatste gaat goed zolang iedereen het eens is en snel reageert. In de praktijk vertraagt het vaak, zeker als erfgenamen ver weg wonen of het oneens zijn. Een executeur kan een familielid zijn, maar ook een professional.
+- **Toelichting:** Samen beslissen gaat goed zolang iedereen het eens is en snel reageert. In de praktijk vertraagt het vaak, zeker als erfgenamen ver weg wonen of het oneens zijn. Een executeur kan een familielid zijn, maar ook een professional.
 - **Wat kun je doen?** Kies iemand die betrouwbaar is en er tijd voor heeft, en benoem een vervanger.
 
 ### Tip 5 — `transparant`
@@ -83,7 +83,7 @@
 - **Kaarttekst:** Een testament dat als verrassing komt, leidt vaker tot onbegrip en ruzie.
 - **H2:** Moet ik vertellen wat er in mijn testament staat?
 - **Kort antwoord:** Dat hoeft niet, maar het helpt vaak wel. Keuzes die als verrassing komen, leiden vaker tot onbegrip en discussie dan keuzes die je vooraf hebt uitgelegd.
-- **Toelichting:** Dat geldt vooral bij een ongelijke verdeling, een samengesteld gezin of een ondernemer die het bedrijf aan één kind nalaat. Je hoeft geen bedragen te noemen; de reden achter je keuzes is vaak het belangrijkst. Daarvoor is de uitleg voor je nabestaanden bedoeld.
+- **Toelichting:** Dat geldt vooral bij een ongelijke verdeling, een samengesteld gezin of een ondernemer die het bedrijf aan één kind nalaat. Je hoeft geen bedragen te noemen; de reden achter je keuzes telt vaak het zwaarst. Daarvoor is de uitleg voor je nabestaanden bedoeld.
 - **Wat kun je doen?** Bespreek de hoofdlijnen met je naasten, en leg je motivatie op papier vast.
 
 ### Tip 6 — `hertrouwen`
@@ -92,7 +92,7 @@
 - **Kaarttekst:** Met de juiste bepalingen bescherm je partner én kinderen.
 - **H2:** Wat gebeurt er als mijn partner na mijn overlijden opnieuw trouwt?
 - **Kort antwoord:** Bij de wettelijke verdeling krijgt je partner alles en hebben je kinderen een vordering die meestal pas opeisbaar is als ook je partner overlijdt. Trouwt je partner opnieuw, dan kan een deel van het vermogen uiteindelijk bij de nieuwe familie terechtkomen.
-- **Toelichting:** Bovendien groeit de vordering van je kinderen vaak niet mee met bijvoorbeeld de waarde van het huis. Met de juiste bepalingen in je testament kun je je partner goed verzorgd achterlaten én je kinderen beschermen.
+- **Toelichting:** Ook groeit de vordering van je kinderen vaak niet mee met bijvoorbeeld de waarde van het huis. Met de juiste bepalingen in je testament kun je je partner goed verzorgd achterlaten én je kinderen beschermen.
 - **Wat kun je doen?** Laat je adviseren over hoe je partner en kinderen allebei beschermd blijven.
 
 ### Tip 7 — `uitsluitingsclausule`
@@ -101,7 +101,7 @@
 - **Kaarttekst:** Trouwde je kind vóór 2018 in gemeenschap van goederen? Een uitsluitingsclausule houdt de erfenis erbuiten.
 - **H2:** Hoe voorkom ik dat de erfenis bij de ex van mijn kind terechtkomt?
 - **Kort antwoord:** Bij huwelijken vanaf 2018 valt een erfenis automatisch buiten de gemeenschap van goederen. Trouwde je kind eerder in gemeenschap van goederen, dan kan bij een scheiding de helft van de erfenis naar de ex gaan. Een uitsluitingsclausule in je testament voorkomt dat.
-- **Toelichting:** Het is een kleine bepaling met groot effect. Ze is ook nuttig als je kind later nog trouwt of samenwoont met een samenlevingscontract.
+- **Toelichting:** De bepaling is kort en kan veel uitmaken. Ze is ook nuttig als je kind later nog trouwt of samenwoont met een samenlevingscontract.
 - **Wat kun je doen?** Vraag na hoe je kinderen getrouwd zijn, en neem de clausule op waar nodig.
 
 ### Tip 8 — `verzekering`
@@ -119,7 +119,7 @@
 - **Kaarttekst:** Anders loopt je partner het nabestaandenpensioen mogelijk mis.
 - **H2:** Krijgt mijn partner een nabestaandenpensioen?
 - **Kort antwoord:** Getrouwde partners zijn meestal automatisch aangemeld bij het pensioenfonds. Samenwoners vaak niet: dan moet je je partner zelf aanmelden, soms met een samenlevingscontract als bewijs.
-- **Toelichting:** Zonder aanmelding kan je partner na je overlijden een fors inkomen mislopen. Het is een van de meest gemiste punten bij samenwonen.
+- **Toelichting:** Zonder aanmelding kan je partner na je overlijden een fors inkomen mislopen. Samenwoners vergeten dit vaak.
 - **Wat kun je doen?** Controleer bij je pensioenfonds of je partner is aangemeld.
 
 ### Tip 10 — `digitaal`
@@ -137,7 +137,7 @@
 - **Kaarttekst:** Handgeschreven, gedateerd en ondertekend. Geen notaris nodig.
 - **H2:** Hoe leg ik mijn uitvaartwensen en persoonlijke spullen vast?
 - **Kort antwoord:** Uitvaartwensen en de verdeling van persoonlijke spullen, zoals sieraden of kleding, kun je vastleggen in een codicil: een handgeschreven, gedateerde en ondertekende verklaring. Daar is geen notaris voor nodig.
-- **Toelichting:** Juist persoonlijke spullen met emotionele waarde leiden verrassend vaak tot discussie. Een codicil maakt je wensen duidelijk, en je kunt het zelf eenvoudig aanpassen.
+- **Toelichting:** Over persoonlijke spullen met emotionele waarde ontstaat vaak discussie. Een codicil maakt je wensen duidelijk, en je kunt het zelf eenvoudig aanpassen.
 - **Wat kun je doen?** Schrijf je wensen met de hand op en bewaar het codicil op een plek die je naasten kennen.
 
 ### Tip 12 — `actueel`

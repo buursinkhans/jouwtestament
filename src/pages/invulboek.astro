@@ -10,8 +10,8 @@ import '../styles/home-editorial.css';
 import '../styles/book-validation.css';
 
 const faq = [
-  { question: 'Is het boek al te koop?', answer: 'Het boek is in ontwikkeling. Een vrijblijvende reservering is een signaal van interesse en vraagt geen betaling.' },
-  { question: 'Wat staat er in het boek?', answer: 'Er is ruimte voor vindplaatsen van informatie, vragen voor het familiegesprek en praktische aanwijzingen voor je naasten.' },
+  { question: 'Is het boek al te koop?', answer: 'Het boek is in ontwikkeling. Met een vrijblijvende reservering laat je weten dat je interesse hebt. Je betaalt niets.' },
+  { question: 'Wat staat er in het boek?', answer: 'Je noteert waar informatie te vinden is, je vindt vragen voor het familiegesprek en je schrijft praktische aanwijzingen voor je naasten op.' },
   { question: 'Moet ik gegevens online invullen?', answer: 'Je schrijft je informatie thuis in het boek. Bij een reservering vragen we alleen contactgegevens en je voorkeur voor één boek of het duo.' },
   { question: 'Vervangt het boek mijn testament?', answer: 'Het boek helpt je naasten praktische informatie vinden. Voor een testament ga je naar de notaris.' },
   { question: 'Kan ik het samen met mijn ouders invullen?', answer: 'Ja, als jullie dat willen. Spreek samen af welke informatie ieder wil delen.' },
@@ -24,7 +24,7 @@ const faq = [
       <div>
         <p class="home-note">Papieren invulboek · In ontwikkeling</p>
         <h1>{bookTitle}</h1>
-        <p>Een plek voor je belangrijke papieren, financiële gegevens en persoonlijke wensen. Zodat je naasten later niet hoeven te zoeken en je belangrijke zaken nu al samen kunt bespreken.</p>
+        <p>Noteer waar je belangrijke papieren en financiële gegevens te vinden zijn en wat je wensen zijn. Je naasten hoeven later minder te zoeken en jullie kunnen het er nu al over hebben.</p>
         <p><strong>Indicatieve testprijs {bookVariants.single.price}.</strong> Beoogd formaat A5. Je betaalt niets bij reservering en gaat geen aankoopverplichting aan.</p>
         <div class="home-actions">
           {bookFormsEnabled && <a class="btn-primary" href="#reserveren" data-book-cta>Reserveer vrijblijvend een exemplaar</a>}
@@ -40,7 +40,7 @@ const faq = [
         <div class="home-columns">
           <div class="home-item"><h3>Waar liggen de polissen?</h3><p>Je partner weet waar jullie verzekeringspapieren te vinden zijn.</p></div>
           <div class="home-item"><h3>Bij welke banken loop je?</h3><p>Je kinderen weten waar ze later kunnen beginnen met zoeken.</p></div>
-          <div class="home-item"><h3>Wat willen we met het huis?</h3><p>Je hebt vragen bij de hand om wensen thuis te bespreken.</p></div>
+          <div class="home-item"><h3>Wat willen we met het huis?</h3><p>Met de vragen uit het boek praat je thuis over jullie wensen.</p></div>
         </div>
       </div>
     </section>
@@ -61,8 +61,8 @@ const faq = [
     </section>
 
     <section class="home-wash"><div class="container home-section home-split">
-      <div><h2>Digitaal voorbereiden, thuis op papier</h2><p>De <a href="/check/">check en gespreksagenda</a> helpen je op weg. {writingEnabled ? <a href={writingPath}>Mijn woorden voor later</a> : '‘Mijn woorden voor later’ is in ontwikkeling en'} kan helpen om je persoonlijke boodschap op te schrijven. Je kunt het boek ook zelfstandig invullen.</p><p>Bewaar het op een veilige plek en vertel iemand die je vertrouwt waar het ligt. Laat pincodes, wachtwoorden en herstelcodes weg.</p></div>
-      <div><h2>Voor jezelf of je ouders</h2><p>Vul het zelf in, ga er samen met je partner voor zitten of gebruik het als aanleiding voor een gesprek met je ouders. Ieder kiest zelf welke informatie die deelt.</p></div>
+      <div><h2>Digitaal voorbereiden, thuis op papier</h2><p>De <a href="/check/">check en gespreksagenda</a> helpen je op weg. {writingEnabled ? <a href={writingPath}>Mijn woorden voor later</a> : '‘Mijn woorden voor later’ is in ontwikkeling en'} helpt je een persoonlijke boodschap op te schrijven. Je kunt het boek ook zelfstandig invullen.</p><p>Bewaar het op een veilige plek en vertel iemand die je vertrouwt waar het ligt. Laat pincodes, wachtwoorden en herstelcodes weg.</p></div>
+      <div><h2>Voor jezelf of je ouders</h2><p>Vul het zelf in, ga er samen met je partner voor zitten of begin er het gesprek met je ouders mee. Ieder kiest zelf welke informatie die deelt.</p></div>
     </div></section>
 
     <section class="container home-section" id="reserveren" data-book-price>

@@ -54,9 +54,9 @@ Alle juridische inhoud: `TODO(review-partner)`.
 **Check vooringevuld:** `?situatie=samenwonend`
 
 **FAQ**
-- *Is een samenlevingscontract genoeg?* Nee. Een samenlevingscontract regelt vooral zaken bij leven en uit elkaar gaan. Om elkaar te laten erven heb je een testament nodig. Samen geven ze de beste bescherming.
+- *Is een samenlevingscontract genoeg?* Nee. Een samenlevingscontract regelt vooral zaken bij leven en uit elkaar gaan. Om elkaar te laten erven heb je een testament nodig. Met allebei ben je het best beschermd.
 - *Erft mijn partner als we een kind hebben?* Nee. Zonder testament erven je kinderen, niet je partner. Dat kan betekenen dat je partner het huis moet delen met jullie kind.
-- *Moeten we dan trouwen?* Dat hoeft niet. Met een testament en samenlevingscontract kun je veel regelen. We leggen de verschillen eerlijk naast elkaar.
+- *Moeten we dan trouwen?* Dat hoeft niet. Met een testament en samenlevingscontract kun je veel regelen. We zetten de verschillen voor je naast elkaar.
 
 ---
 
@@ -125,7 +125,7 @@ Alle juridische inhoud: `TODO(review-partner)`.
 **FAQ**
 - *Kan ik mijn stiefkinderen evenveel geven als mijn eigen kinderen?* Ja, via je testament. We bekijken ook de erfbelasting, want stiefkinderen worden daarin onder voorwaarden hetzelfde behandeld als eigen kinderen.
 - *Wat als mijn partner na mijn overlijden opnieuw trouwt?* Dan kan een deel van het vermogen bij de nieuwe familie terechtkomen. Met de juiste bepalingen voorkom je dat.
-- *Moeten we het met de kinderen bespreken?* Dat hoeft niet, maar het voorkomt veel onbegrip. De uitleg voor je nabestaanden helpt daarbij.
+- *Moeten we het met de kinderen bespreken?* Dat hoeft niet, maar het voorkomt veel onbegrip. Met de uitleg voor je nabestaanden leg je je keuzes uit.
 
 ---
 
@@ -158,7 +158,7 @@ Alle juridische inhoud: `TODO(review-partner)`.
 **Check vooringevuld:** `?woning=ja`
 
 **FAQ**
-- *Mijn testament is al 15 jaar oud. Moet ik iets doen?* Laat het checken. Je leven, je vermogen en de regels zijn sindsdien waarschijnlijk veranderd.
+- *Mijn testament is al 15 jaar oud. Moet ik iets doen?* Laat het nakijken. Je leven, je vermogen en de regels zijn sindsdien waarschijnlijk veranderd.
 - *Wat is het verschil tussen een testament en een levenstestament?* Een testament regelt wat er na je overlijden gebeurt; een levenstestament regelt wie voor je beslist als je nog leeft maar het zelf niet meer kunt.
 - *Kan mijn partner in het huis blijven wonen?* Bij de wettelijke verdeling meestal wel, maar niet in elke situatie. Dat bekijken we in het advies.
 
@@ -191,5 +191,5 @@ Alle juridische inhoud: `TODO(review-partner)`.
 
 **FAQ**
 - *Mag ik als kind het gesprek met de adviseur bijwonen?* Ja, als je ouders dat willen. Het advies is wel voor hen.
-- *Mijn ouders willen er niet over praten. Wat nu?* Forceer het niet. Een tip of artikel delen werkt vaak beter dan aandringen.
+- *Mijn ouders willen er niet over praten. Wat nu?* Dring niet aan. Een tip of artikel delen werkt vaak beter.
 - *Wie betaalt het advies?* Dat bepalen jullie zelf. Het advies en de documenten zijn voor je ouders.

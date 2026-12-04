@@ -5,7 +5,7 @@
 ## `/hoe-het-werkt`
 
 - **Title:** Hoe het werkt: van check tot testament | Helder Nalaten
-- **Description:** In vier stappen je nalatenschap goed geregeld: gratis check, adviesgesprek, twee heldere documenten en je testament bij de notaris van jouw keuze.
+- **Description:** In vier stappen je nalatenschap goed geregeld: gratis check, adviesgesprek, twee documenten en je testament bij de notaris van jouw keuze.
 - **H1:** Zo regel je het goed, in vier stappen
 - **Kort antwoord:** Je doet een gratis check, hebt een adviesgesprek met een professional, ontvangt een instructie voor de notaris en een uitleg voor je nabestaanden, en legt je testament vast bij een netwerknotaris of je eigen notaris.
 
@@ -16,7 +16,7 @@
 4. **Naar de notaris** — Bij een notaris uit ons landelijke netwerk, of bij je eigen notaris. Jij kiest.
 5. *(Optioneel)* **Blijft het kloppen?** — We herinneren je aan een check bij grote veranderingen of na een paar jaar.
 
-**Wat je krijgt: twee heldere documenten**
+**Wat je krijgt: twee documenten**
 
 *Document 1 — Heldere instructie voor de notaris.* Precies wat er in je testament moet komen. De notaris kan direct aan de slag, zonder dat je alles opnieuw hoeft uit te leggen.
 - Jouw situatie en wensen op een rij
@@ -24,7 +24,7 @@
 - Wie erft, wie het regelt, wie beschermd wordt
 - Aandachtspunten voor de akte
 
-*Document 2 — Heldere uitleg voor je nabestaanden.* In gewone taal: wat je hebt geregeld en waarom. Zo hoeven je naasten niet te raden, juist op het moment dat het zwaar is.
+*Document 2 — Heldere uitleg voor je nabestaanden.* In gewone taal: wat je hebt geregeld en waarom. Dan hoeven je naasten niet te raden op een moment dat al zwaar is.
 - Wat er geregeld is, en waarom je die keuzes maakte
 - Wie wat doet na je overlijden
 - Overzicht van bezittingen, pensioenen en verzekeringen
