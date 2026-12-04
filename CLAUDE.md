@@ -10,6 +10,10 @@ Lees dit bestand bij elke sessie. Lees daarna alleen de docs die bij je taak hor
 
 De website heeft één hoofddoel: bezoekers laten **inzien waarom** ze het moeten regelen en ze de **gratis nalatenschapscheck** laten doen (= lead). Verdienmodel: € 200 per gesloten lead (zie `docs/09`).
 
+## Huidige fase (eigenaar, 5 december 2026)
+
+Dit gaat vóór de alinea hierboven. De site toetst nu of mensen het boekje willen kopen. Reserveren is de hoofdactie, de schrijfhulp is de proeverij. Check, assistent, tarieven, afspraak, testament, doelgroeppagina's en zakelijk blijven op hun adres staan, maar niet in menu en footer. De homepagetekst in `src/pages/index.astro` vervangt `docs/05`.
+
 ## Documenten
 
 | Bestand | Lees bij |

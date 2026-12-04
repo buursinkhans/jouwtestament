@@ -2,7 +2,7 @@
 export const site = {
   name: 'Helder Nalaten',
   tagline: 'Regel het nu. Maak het later makkelijker.',
-  // heldernalaten.nl bought 2026-09-29 (owner). jouwtestament.nl redirects to /testament with
+  // heldernalaten.nl bought 2026-09-29 (owner). jouwtestament.nl redirects to the homepage with
   // utm_source=jouwtestament (docs/01); the redirect lives in netlify.toml.
   url: 'https://heldernalaten.nl',
   redirectDomains: ['jouwtestament.nl'],

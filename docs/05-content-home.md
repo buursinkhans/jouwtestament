@@ -1,3 +1,5 @@
+> **Verouderd sinds 5 december 2026.** De homepage draait om het boekje; zie `src/pages/index.astro` en `CLAUDE.md`.
+
 # 05 — Content: Home (`/`)
 
 Neem teksten letterlijk over. Prijzen uit `pricing.ts`.

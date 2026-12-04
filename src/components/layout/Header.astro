@@ -3,10 +3,11 @@
 import { site } from '../../config/site';
 import LogoMark from './LogoMark.astro';
 import LogoWordmark from './LogoWordmark.astro';
-import { mainNav, cta } from '../../config/navigation';
+import { mainNav, headerCta } from '../../config/navigation';
 
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => {
+  if (href.includes('#')) return false;
   const navPath = href.replace(/\/$/, '');
   return path === navPath || path.startsWith(`${navPath}/`);
 };
@@ -28,7 +29,7 @@ const isCurrent = (href: string) => {
           {item.label}
         </a>
       ))}
-      <a class="btn-outline header-cta" href={cta.href}>{cta.label}</a>
+      <a class="btn-outline header-cta" href={headerCta.href}>{headerCta.label}</a>
     </nav>
 
     <button
@@ -50,7 +51,7 @@ const isCurrent = (href: string) => {
           <li><a href={item.href}>{item.label}</a></li>
         ))}
       </ul>
-      <a class="btn-outline mobile-cta" href={cta.href}>{cta.label}</a>
+      <a class="btn-outline mobile-cta" href={headerCta.href}>{headerCta.label}</a>
     </nav>
   </div>
 </header>
@@ -74,6 +75,7 @@ const isCurrent = (href: string) => {
     menuButton.querySelector('.menu-label')!.textContent = open ? 'Sluiten' : 'Menu';
   };
   menuButton?.addEventListener('click', () => setMenu(menuButton.getAttribute('aria-expanded') !== 'true'));
+  mobileMenu?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Escape' && menuButton?.getAttribute('aria-expanded') === 'true') {
       setMenu(false);

@@ -1,115 +1,129 @@
 ---
-// Homepage: the booklet leads (owner 2026-11-30). One choice in the hero, a look
-// inside, then the interest poll. The check stays in the menu and at the end of the page.
+// Homepage (owner 2026-12-05): one goal, find out whether people want to buy the booklet.
+// Reserving is the only primary action; the writing helper is a taster. Other pages are
+// kept at their URLs but are not in the menu.
 import Layout from '../layouts/Layout.astro';
 import Faq from '../components/content/Faq.astro';
 import BookCover from '../components/book/BookCover.astro';
 import SamplePaper from '../components/book/SamplePaper.astro';
 import InterestPoll from '../components/book/InterestPoll.astro';
+import ValidationForm from '../components/book/ValidationForm.astro';
 import { sampleGroups } from '../data/bookSamples';
-import { bookTitle, bookFormsEnabled, bookPath } from '../config/book';
-import { cta, bookCta } from '../config/navigation';
+import { bookTitle, bookVariants, bookFormsEnabled } from '../config/book';
+import { headerCta, bookCta } from '../config/navigation';
+import { writingEnabled, writingPath } from '../lib/writing-options';
+import { site } from '../config/site';
+import '../styles/book-validation.css';
 
-const [banks, family, , guide] = sampleGroups;
-
-const questions = [
-  { quote: 'Waar ligt die polis?', text: 'En bij welke verzekeraar zit je eigenlijk?' },
-  { quote: 'Wat wilde je met het huis?', text: 'Je kinderen herinneren het zich allemaal anders.' },
-  { quote: 'Wie moeten we bellen?', text: 'De namen staan alleen in jouw hoofd.' },
-];
-
-const parts = [
-  { title: 'Waar vind je alles?', text: 'Banken, verzekeringen, pensioen, woning en contactpersonen.' },
-  { title: 'Wat willen we bespreken?', text: 'Het huis, schenkingen, dierbare spullen en je wensen.' },
-  { title: 'Wat moeten nabestaanden weten?', text: 'Wie kan helpen, waar de documenten liggen en je uitvaartwensen.' },
-];
+const [banks, , message] = sampleGroups;
 
 const faq = [
-  { question: 'Is het boek al te koop?', answer: 'Nog niet. Het boek is in ontwikkeling. Je kunt de voorbeeldpagina’s al bekijken.' },
+  { question: 'Is het boekje al te koop?', answer: 'Nog niet. Het boekje is in ontwikkeling. Je kunt de voorbeeldpagina’s al bekijken.' },
   ...(bookFormsEnabled
     ? [{ question: 'Wat kost reserveren?', answer: 'Niets. Je betaalt niet en zit nergens aan vast.' }]
     : []),
+  { question: 'Wanneer komt het boekje?', answer: 'Dat weten we nog niet. Uitvoering, verzending en levertijd zijn niet vastgesteld.' },
   { question: 'Schrijf ik wachtwoorden op?', answer: 'Nee. Je noteert waar iets te vinden is, geen wachtwoorden, pincodes of BSN.' },
-  { question: 'Vervangt het boek een testament?', answer: 'Nee. Een testament maak je bij de notaris.' },
-  { question: 'Wat is de check?', answer: 'Je beantwoordt een paar vragen en krijgt een gespreksagenda voor thuis en voor de notaris. Een account is niet nodig.' },
+  { question: 'Vervangt het boekje een testament?', answer: 'Nee. Een testament maak je bij de notaris.' },
+  { question: 'Wat gebeurt er met de tekst in de schrijfhulp?', answer: 'Wij vragen niet wie je bent. Je woorden gaan voor het schrijven naar de AI-dienst Anthropic, dus laat namen en andere herkenbare details weg.' },
 ];
 ---
 
 <Layout
-  title="Invulboek voor wat je naasten moeten weten"
-  description="Bekijk de voorbeeldpagina’s van het invulboek Als jullie iets moeten regelen: praktische zaken en persoonlijke wensen, stap voor stap op papier."
+  title="Invulboekje voor wat je naasten moeten weten"
+  description="Schrijf thuis op papier waar alles te vinden is en wat je wilt. Bekijk het invulboekje Als jullie iets moeten regelen."
   faqItems={faq}
-  stickyCta={bookCta}
+  stickyCta={headerCta}
 >
-  <div class="home">
+  <div class="home editorial-home" data-book-page="book">
     <section class="container hero" aria-labelledby="home-title">
-      <div class="hero-copy">
-        <h1 id="home-title">In één uur op papier wat belangrijk is.</h1>
-        <p class="intro">Geen makkelijk onderwerp. Met ons boekje vul je het straks stap voor stap in: eerst de praktische zaken, daarna je persoonlijke wensen.</p>
-        <a class="btn-primary" href={bookCta.href} data-main-cta data-home-samples>{bookCta.label}</a>
+      <div>
+        <h1 id="home-title">Schrijf het op. In potlood.</h1>
+        <p class="intro">Een invulboekje voor thuis. Je noteert waar je zaken lopen en wat je wensen zijn. Met potlood kun je dat later aanpassen.</p>
+        <p><strong>Indicatieve testprijs {bookVariants.single.price}.</strong> {bookFormsEnabled ? 'Reserveren kost niets.' : 'Het boekje is in ontwikkeling.'}</p>
+        <div class="btn-row">
+          <a class="btn-primary" href={headerCta.href} data-main-cta data-book-cta>{headerCta.label}</a>
+          {bookFormsEnabled && <a class="text-link" href={bookCta.href} data-home-samples>{bookCta.label}</a>}
+        </div>
       </div>
-      <div class="hero-visual">
+      <BookCover />
+    </section>
+
+    <section class="wash" aria-labelledby="probleem-title">
+      <div class="container block">
+        <h2 id="probleem-title">Voor je partner en kinderen</h2>
+        <p>Als zij iets voor je moeten regelen, zoeken ze je verzekeringen, je bankzaken en de mensen die ze kunnen bellen. In het boekje staat dat bij elkaar.</p>
         <picture>
           <source media="(max-width: 640px)" srcset="/home-editorial/familie-mobiel.webp" />
-          <img src="/home-editorial/familie.webp" alt="Moeder en dochter praten aan de eettafel" width="1536" height="1024" fetchpriority="high" />
+          <img class="photo" src="/home-editorial/familie.webp" alt="Moeder en dochter praten aan de eettafel" width="1536" height="1024" loading="lazy" />
         </picture>
-        <div class="hero-sheets">
+      </div>
+    </section>
+
+    <section class="container block" aria-labelledby="delen-title">
+      <h2 id="delen-title">Wat staat erin</h2>
+      <ol class="cols parts">
+        <li>
+          <h3>1. Hoe werkt nalatenschap?</h3>
+          <p>Praktische uitleg over erven en regelen. Aan dit deel werken we nog.</p>
+        </li>
+        <li>
+          <h3>2. Waar vind je alles?</h3>
+          <p>Je bank, hypotheek, verzekeringen en wie je naasten kunnen bellen.</p>
           <SamplePaper page={banks.pages[0]} filled={['Voorbeeldbank', 'Blauwe map']} compact />
-          <SamplePaper page={family.pages[0]} filled={['Eerst samen bespreken']} compact />
-        </div>
-      </div>
+        </li>
+        <li>
+          <h3>3. Wat wil je?</h3>
+          <p>Je wensen en wat je wilt meegeven, in je eigen woorden.</p>
+          <SamplePaper page={message.pages[0]} compact />
+        </li>
+      </ol>
+      <p><a href={bookCta.href} data-home-samples>{bookCta.label}</a></p>
     </section>
 
-    <section class="container block" aria-labelledby="probleem-title">
-      <h2 id="probleem-title">Jij weet het. Weten zij het ook?</h2>
-      <p>Stel dat je kinderen of je partner morgen iets voor je moeten regelen.</p>
-      <ul class="quotes">
-        {questions.map(({ quote, text }) => (
-          <li><p class="quote">“{quote}”</p><p>{text}</p></li>
-        ))}
-      </ul>
-    </section>
-
-    <section class="wash" aria-labelledby="kijk-title">
+    <section class="wash" aria-labelledby="papier-title">
       <div class="container block">
-        <h2 id="kijk-title">Kijk erin</h2>
-        <p>Het boekje heeft drie delen. Geef het een vaste plek en vertel iemand die je vertrouwt waar die is.</p>
-        <ol class="parts">
-          {parts.map(({ title, text }) => <li><h3>{title}</h3><p>{text}</p></li>)}
-        </ol>
-        <div class="spread">
-          <SamplePaper page={banks.pages[1]} filled={['Voorbeeldverzekeraar, woonverzekering', 'Map Verzekeringen']} />
-          <SamplePaper page={guide.pages[0]} filled={['1 november', 'Mijn zus']} />
-        </div>
-        <p class="small">Conceptpagina’s met verzonnen voorbeelden.</p>
-        <a class="btn-primary" href={bookCta.href} data-main-cta data-home-samples>{bookCta.label}</a>
+        <h2 id="papier-title">Op papier</h2>
+        <ul class="cols">
+          <li><h3>Thuis bewaard</h3><p>Je legt het weg op een veilige plek en vertelt iemand die je vertrouwt waar die is.</p></li>
+          <li><h3>Geen wachtwoorden</h3><p>Je hebt geen account nodig om het later terug te lezen.</p></li>
+          <li><h3>Makkelijk aan te passen</h3><p>Klopt iets niet meer, dan gum je het uit.</p></li>
+        </ul>
       </div>
     </section>
 
-    <section class="container block offer" aria-labelledby="boek-title">
-      <BookCover />
-      <div>
-        <h2 id="boek-title">{bookTitle}</h2>
-        <p>Een invulboekje voor thuis.</p>
-        <InterestPoll />
-        {bookFormsEnabled && (
-          <p class="reserve"><a href={`${bookPath}#reserveren`}>Reserveer vrijblijvend</a>, zonder betaling of aankoopverplichting.</p>
-        )}
+    <section class="container block" aria-labelledby="schrijf-title">
+      <h2 id="schrijf-title">Hulp bij je eigen woorden</h2>
+      <p>Opschrijven wat je wilt is vaak het lastigste. Je typt een paar steekwoorden, de schrijfhulp maakt een voorstel en jij neemt het met potlood over.</p>
+      <p>Wij vragen niet wie je bent: geen naam, adres of account. Je woorden gaan voor het schrijven wel naar een AI-dienst, dus laat herkenbare details weg.</p>
+      {writingEnabled
+        ? <p><a href={writingPath}>Probeer de schrijfhulp</a></p>
+        : <p><strong>De schrijfhulp is nog in voorbereiding.</strong></p>}
+    </section>
+
+    <section class="wash" aria-labelledby="wij-title">
+      <div class="container block">
+        <h2 id="wij-title">Wie wij zijn</h2>
+        <p>Helder Nalaten helpt je om bij leven het gesprek over je nalatenschap voor te bereiden.</p>
+        <p>Vragen? Mail <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
       </div>
     </section>
 
-    <section class="container block rule" aria-labelledby="vragen-title">
-      <h2 id="vragen-title">Veelgestelde vragen</h2>
-      <Faq items={faq} />
+    <section class="container block" id="reserveren" aria-labelledby="boek-title" data-book-price>
+      <h2 id="boek-title">{bookTitle}</h2>
+      <div class="cols two">
+        {Object.values(bookVariants).map((variant) => <div><h3>{variant.title} · {variant.price}</h3><p>{variant.description}</p></div>)}
+      </div>
+      <p>Indicatieve testprijzen inclusief toepasselijke btw.</p>
+      {bookFormsEnabled
+        ? <ValidationForm kind="book" />
+        : <><p>Reserveren kan nog niet.</p><InterestPoll /></>}
     </section>
 
-    <section class="closing" aria-labelledby="slot-title">
-      <div class="container closing-inner">
-        <h2 id="slot-title">Kijk eerst of het bij je past</h2>
-        <div class="btn-row">
-          <a class="btn-primary" href={bookCta.href} data-main-cta data-home-samples>{bookCta.label}</a>
-          <a class="closing-link" href={cta.href} data-home-check>{cta.label}</a>
-        </div>
+    <section class="wash" id="vragen" aria-labelledby="vragen-title">
+      <div class="container block">
+        <h2 id="vragen-title">Veelgestelde vragen</h2>
+        <Faq items={faq} />
       </div>
     </section>
   </div>
@@ -117,63 +131,33 @@ const faq = [
 
 <script>
   import { track } from '../lib/analytics';
+  import { initBookValidation } from '../lib/book-validation-flow';
+  document.querySelectorAll<HTMLElement>('[data-book-page]').forEach(initBookValidation);
   document.querySelectorAll('[data-home-samples]').forEach((link) => {
     link.addEventListener('click', () => track('home_samples_clicked'));
-  });
-  document.querySelectorAll('[data-home-check]').forEach((link) => {
-    link.addEventListener('click', () => track('home_check_clicked'));
   });
 </script>
 
 <style>
   h1, h2, h3 { font-family: var(--font-heading); font-weight: 600; }
-  .hero { display: grid; gap: 32px; padding-block: 20px 48px; }
-  .hero h1 { font-size: clamp(2.25rem, 1.3rem + 3.4vw, 3.5rem); line-height: 1.12; letter-spacing: -.03em; margin-bottom: 1.25rem; }
-  .intro { font-size: 1.15rem; max-width: 42ch; margin-bottom: 1.75rem; }
-  .hero-visual img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; }
-  .hero-sheets { display: grid; gap: 12px; margin-top: -24px; padding-inline: 12px; position: relative; }
-
-  .block { padding-block: 48px; }
+  .hero { display: grid; gap: 20px; padding-block: 12px 24px; align-items: center; }
+  .hero h1 { font-size: clamp(2.25rem, 1.3rem + 3.4vw, 3.5rem); line-height: 1.12; letter-spacing: -.03em; }
+  .intro { font-size: 1.15rem; max-width: 42ch; }
+  .text-link { color: var(--color-primary); display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; }
+  .block { padding-block: 24px; }
+  .block h2 { margin: 0 0 8px; }
+  .block h3 { margin: 0 0 4px; }
+  .block p { margin: 0 0 8px; }
   .block > :last-child { margin-bottom: 0; }
-  .rule { border-top: 1px solid var(--color-border); }
-
-  .quotes, .parts { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 24px; }
-  .quote { font-family: var(--font-heading); font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); line-height: 1.25; margin-bottom: 6px; }
-  .quotes p:last-child { color: var(--color-muted); margin: 0; }
-
   .wash { background: var(--color-tint); }
-  .parts li { border-top: 2px solid var(--color-primary); padding-top: 12px; }
-  .parts h3 { margin-bottom: 4px; }
-  .parts p { margin: 0; }
-  .spread { display: grid; gap: 24px; margin-block: 32px 12px; align-items: start; }
-  .spread + .small { color: var(--color-primary); }
-
-  .offer { display: grid; gap: 32px; align-items: center; }
-  .reserve { margin-top: 16px; }
-
-  .closing { background: var(--color-primary); color: #fff; padding-block: 40px; }
-  .closing h2 { color: #fff; margin: 0; }
-  .closing-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
-  .closing-link { display: inline-flex; align-items: center; min-height: 48px; color: #fff; font-weight: 700; }
-  .closing :focus-visible { outline-color: #fff; }
-
-  @media (min-width: 640px) {
-    .hero-sheets { grid-template-columns: 1fr 1fr; align-items: start; }
-    .spread { grid-template-columns: 1fr 1fr; }
-  }
-
+  .cols { list-style: none; margin: 12px 0; padding: 0; display: grid; gap: 14px; align-items: start; }
+  .cols li, .two > div { border-top: 2px solid var(--color-primary); padding-top: 8px; }
+  .photo { display: block; width: 100%; max-width: 560px; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; }
+  #reserveren, #vragen { scroll-margin-top: 90px; }
   @media (min-width: 768px) {
-    .block { padding-block: 64px; }
-    .quotes, .parts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .offer { grid-template-columns: 5fr 7fr; }
-  }
-
-  @media (min-width: 1024px) {
-    .hero { grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 56px; align-items: start; padding-block: 32px 72px; }
-    /* cancels the space above the capitals so the headline meets the top of the photo */
-    .hero h1 { margin-top: -.14em; }
-    .hero-sheets { margin-top: -56px; }
-    .hero-sheets > :global(:first-child) { transform: rotate(-1.5deg); }
-    .hero-sheets > :global(:last-child) { transform: rotate(1.5deg); margin-top: 24px; }
+    .block { padding-block: 32px; }
+    .cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 40px; padding-block: 20px 32px; }
   }
 </style>
