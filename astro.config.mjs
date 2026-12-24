@@ -5,13 +5,13 @@ import sitemap from '@astrojs/sitemap';
 
 // Pages with noindex (or no search value) stay out of the sitemap (docs/11).
 const writingPage = '/mijn-woorden-voor-later/';
-const EXCLUDED = ['/bedankt/', '/privacy/', '/voorwaarden/'];
+const EXCLUDED = ['/bedankt/', '/privacy/', '/voorwaarden/', '/invulboek/'];
 
 // Source files that make up each page, for an honest <lastmod>: the date of the last commit
 // that touched the page or its data. Pages not listed use their own .astro file.
 /** @type {Record<string, string[]>} */
 const SOURCES = {
-  '/': ['src/pages/index.astro', 'src/data/faq.ts', 'src/data/offer.ts'],
+  '/': ['src/pages/index.astro', 'src/data/bookPages.ts', 'src/components/book/BuyTest.astro'],
   '/voor-wie/': ['src/pages/voor-wie/index.astro', 'src/data/segments.ts'],
   '/tips/': ['src/pages/tips.astro', 'src/data/tips.ts'],
   '/veelgestelde-vragen/': ['src/pages/veelgestelde-vragen.astro', 'src/data/faq.ts'],

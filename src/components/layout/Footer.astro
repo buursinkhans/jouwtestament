@@ -9,7 +9,7 @@ import LogoWordmark from './LogoWordmark.astro';
 const legalLinks = footerLegal.filter((item) => devOnly || item.href !== '/voorwaarden');
 
 const shortDescription =
-  'Een invulboek en hulpmiddelen om vast te leggen en te bespreken wat belangrijk is voor later.';
+  'Een invulboekje om vast te leggen en te bespreken wat belangrijk is voor later.';
 ---
 
 <footer class="site-footer">
@@ -47,11 +47,12 @@ const shortDescription =
 </footer>
 
 <style>
-  /* Light footer: no large coloured areas (docs/04, 2026-09-28) */
+  /* Dark footer, part of the booklet design (owner, December 2026) */
   .site-footer {
-    background: var(--color-ground);
-    border-top: 1px solid var(--color-border);
-    color: var(--color-muted);
+    --logo-primary: var(--color-paper);
+    --logo-accent: var(--color-accent-light);
+    background: var(--color-primary);
+    color: #fff;
     padding: 56px 0 calc(96px + env(safe-area-inset-bottom));
     font-size: var(--fs-small);
   }
@@ -76,14 +77,13 @@ const shortDescription =
     gap: 10px;
     font-weight: 700;
     font-size: var(--fs-h3);
-    color: var(--color-ink);
     margin-bottom: 8px;
   }
 
   h2 {
     font-size: var(--fs-small);
     font-weight: 600;
-    color: var(--color-ink);
+    color: inherit;
     margin-bottom: 14px;
   }
 
@@ -97,18 +97,22 @@ const shortDescription =
     margin-top: 10px;
   }
 
-  a {
-    color: var(--color-muted);
+  .site-footer a {
+    color: inherit;
     text-decoration: none;
   }
 
-  a:hover {
-    color: var(--color-ink);
+  .site-footer a:hover {
+    color: inherit;
     text-decoration: underline;
   }
 
+  .site-footer :focus-visible {
+    outline-color: #fff;
+  }
+
   .footer-bottom {
-    border-top: 1px solid var(--color-border);
+    border-top: 1px solid var(--color-primary-line);
     margin-top: 40px;
     padding-top: 20px;
   }

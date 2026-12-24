@@ -47,6 +47,14 @@
   to = "/"
   status = 301
 
+# During the demand test the homepage is the only page about the booklet. Temporary: the page
+# itself still exists (src/pages/invulboek.astro) and comes back when this rule is removed.
+[[redirects]]
+  from = "/invulboek"
+  to = "/"
+  status = 302
+  force = true
+
 # Security and privacy headers (2026-09-29).
 # CSP: the page may only send data to our own functions (/api) and to Simple Analytics
 # (which receives no personal data). Scripts only from our own site and Simple Analytics.

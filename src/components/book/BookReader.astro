@@ -1,0 +1,73 @@
+---
+// Page-turning booklet: two facing pages on wide screens, one page at a time on phones.
+// Rendered open at part 2, so it also makes sense before (or without) JavaScript.
+import BookLeafPage from './BookLeafPage.astro';
+import { bookTitle } from '../../config/book';
+import { bookPages, bookSpreads } from '../../data/bookPages';
+import { leafTransform, START_SPREAD } from '../../lib/book-reader';
+
+// Page n (0 = cover) sits on leaf floor(n / 2): even pages on the front, odd on the back.
+const leaves = bookSpreads.map((_, leaf) => [leaf * 2, leaf * 2 + 1]);
+const pageAt = (n: number) => bookPages[n - 2];
+const names = ['Omslag', 'Voorin', ...bookPages.map((page) => page.name)];
+const hidden = (n: number) => (Math.ceil(n / 2) === START_SPREAD ? 'false' : 'true');
+---
+
+<div data-book-reader data-names={JSON.stringify(names)} data-spreads={JSON.stringify(bookSpreads.map((spread) => spread.status))}>
+  <div class="tabs" role="group" aria-label="Ga naar een deel van het boekje">
+    {bookSpreads.map((spread, index) => <button type="button" data-spread={index} aria-pressed={index === START_SPREAD ? 'true' : 'false'}>{spread.tab}</button>)}
+  </div>
+  <div class="stage">
+    <button type="button" class="arrow" aria-label="Vorige pagina" data-turn="-1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg></button>
+    <div class="viewport" data-viewport>
+      <div class="spread" data-spread-frame>
+        <div class="board left" data-left-board></div>
+        <div class="board right"></div>
+        {leaves.map((pages, leaf) => (
+          <div class="leaf" data-leaf style={`transform: ${leafTransform(leaf, START_SPREAD, leaves.length)}`}>
+            {pages.map((n) => {
+              if (n === 0) {
+                return (
+                  <div class="leaf-page cover front-page" data-page={n} aria-hidden={hidden(n)}>
+                    <span class="cover-brand">helder<b>nalaten</b></span>
+                    <h3>{bookTitle}</h3>
+                    <p>Een praktisch invulboek voor je geldzaken, belangrijke papieren en persoonlijke wensen.</p>
+                  </div>
+                );
+              }
+              if (n === 1) {
+                return (
+                  <div class="leaf-page back endpaper" data-page={n} aria-hidden={hidden(n)}>
+                    <div class="leaf-body">
+                      <div class="owner-card">
+                        <div class="field"><b>Dit boekje is van</b><span class="ruled"><span class="pencil">Riet de Vries</span></span></div>
+                        <div class="field"><b>Ik vertel aan deze persoon waar het ligt</b><span class="ruled"><span class="pencil">Karin</span></span></div>
+                      </div>
+                    </div>
+                  </div>
+                );
+              }
+              const page = pageAt(n);
+              return page && (
+                <div class:list={['leaf-page', { back: n % 2 === 1 }]} data-page={n} aria-hidden={hidden(n)}>
+                  <BookLeafPage page={page} number={n - 1} back={n % 2 === 1} />
+                </div>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </div>
+    <button type="button" class="arrow" aria-label="Volgende pagina" data-turn="1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+  </div>
+  <div class="reader-status">
+    <button type="button" class="arrow phone-only" aria-label="Vorige pagina" data-turn="-1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6" /></svg></button>
+    <p aria-live="polite" data-reader-status>{bookSpreads[START_SPREAD].status}</p>
+    <button type="button" class="arrow phone-only" aria-label="Volgende pagina" data-turn="1"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg></button>
+  </div>
+</div>
+
+<script>
+  import { initBookReader } from '../../lib/book-reader';
+  document.querySelectorAll<HTMLElement>('[data-book-reader]').forEach(initBookReader);
+</script>

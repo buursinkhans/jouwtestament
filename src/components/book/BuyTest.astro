@@ -1,0 +1,66 @@
+---
+// Demand test (owner, December 2026): the shop section looks ready to order. Only after someone
+// clicks a buy button do we say, in very large letters, that the booklet is not finished yet.
+// Nothing is ordered or paid. The click itself is the measurement; leaving an e-mail address is
+// optional and only offered when storage is switched on (docs/15).
+import { bookFormsEnabled, bookTitle, bookVariants } from '../../config/book';
+import { site } from '../../config/site';
+const variants = Object.entries(bookVariants);
+---
+
+<div data-buy-test>
+  <div class="shop" data-step="shop">
+    <h2 tabindex="-1">Voor jezelf, of samen</h2>
+    <div class="options">
+      {variants.map(([key, variant]) => (
+        <article class="panel">
+          <div class:list={['stack', { duo: key === 'duo' }]} aria-hidden="true">
+            {Array.from({ length: key === 'duo' ? 2 : 1 }).map(() => (
+              <div class="cover mini-book"><span class="mini-brand">helder<b>nalaten</b></span><span class="mini-title">{bookTitle}</span></div>
+            ))}
+          </div>
+          <div>
+            <h3>{variant.title}</h3>
+            <p class="amount">{variant.price}</p>
+            <p>{variant.description}</p>
+            <button type="button" class="btn-primary" data-buy={key} data-choice={variant.inSentence}>{variant.button}</button>
+          </div>
+        </article>
+      ))}
+    </div>
+    <noscript><p class="no-script">Het boekje is nog niet af, je kunt het nog niet bestellen.</p></noscript>
+  </div>
+
+  <div class="panel letter" data-step="sorry" hidden>
+    <h2 tabindex="-1"><span class="sorry pencil">Sorry</span> Het boekje is nog niet af</h2>
+    <p>Ik onderzoek eerst of genoeg mensen het willen hebben. Dat jij op <b data-chosen></b> klikte, helpt me daarbij. Je hebt niets besteld en je betaalt niets.</p>
+    {bookFormsEnabled ? (
+      <form novalidate data-notify-form>
+        <label class="field-label" for="notify-email">Wil je bericht als het boekje er is? Vul dan je e-mailadres in.</label>
+        <input id="notify-email" type="email" name="email" autocomplete="email" maxlength="254" required aria-describedby="notify-hint notify-error" />
+        <div hidden><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+        <p id="notify-error" class="form-error" role="alert" data-notify-error></p>
+        <p id="notify-hint" class="hint">Ik gebruik je adres alleen voor dit bericht. <a href="/privacy">Lees de privacyverklaring</a>.</p>
+        <div class="letter-actions">
+          <button type="submit" class="btn-primary">Stuur me een bericht</button>
+          <button type="button" class="text-button" data-back>Nee, dank je</button>
+        </div>
+      </form>
+    ) : (
+      <div class="letter-actions"><button type="button" class="btn-primary" data-back>Terug naar de boekjes</button></div>
+    )}
+  </div>
+
+  {bookFormsEnabled && (
+    <div class="panel letter" data-step="thanks" hidden>
+      <h2 class="thanks pencil" tabindex="-1">Dank je wel!</h2>
+      <p>Je krijgt bericht zodra het boekje er is. Bedenk je je? Mail dan naar <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>, dan haal ik je adres weg.</p>
+      <div class="letter-actions"><button type="button" class="btn-primary" data-back>Terug naar de boekjes</button></div>
+    </div>
+  )}
+</div>
+
+<script>
+  import { initBuyTest } from '../../lib/buy-test';
+  document.querySelectorAll<HTMLElement>('[data-buy-test]').forEach(initBuyTest);
+</script>

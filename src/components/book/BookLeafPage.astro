@@ -1,0 +1,22 @@
+---
+// One printed page of the booklet, filled in with pencil.
+import type { BookPage } from '../../data/bookPages';
+interface Props { page: BookPage; number: number; back: boolean }
+const { page, number, back } = Astro.props;
+---
+
+<div class="leaf-body">
+  {page.part && <p class="part">{page.part}</p>}
+  <h3>{page.title}</h3>
+  {page.intro && <p>{page.intro}</p>}
+  {page.contents && <ul class="contents">{page.contents.map((item) => <li><b>{item.title}</b>{item.text}</li>)}</ul>}
+  {page.roles && <dl class="roles">{page.roles.map((role) => <div><dt>{role.who}</dt><dd>{role.does}</dd></div>)}</dl>}
+  {page.note && <p class="page-note">{page.note}</p>}
+  {page.fields?.map((field) => (
+    <div class="field">
+      <b>{field.label}</b>
+      <span class:list={['ruled', { tall: field.tall }]}><span class="pencil">{field.lines.map((line, index) => <>{index > 0 && <br />}{line}</>)}</span></span>
+    </div>
+  ))}
+  <p class="folio">{back ? <><span>{number}</span><span>Voorbeeldpagina</span></> : <><span>Voorbeeldpagina</span><span>{number}</span></>}</p>
+</div>

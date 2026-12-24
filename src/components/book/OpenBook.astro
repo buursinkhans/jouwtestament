@@ -1,0 +1,56 @@
+---
+// Booklet lying open on a table, drawn with CSS 3D. The cover swings open once on load;
+// without animation (reduced motion) it simply lies open. Decorative: the label describes it.
+import { bookTitle } from '../../config/book';
+
+const fields = [
+  { label: 'Wie kan als eerste helpen?', lines: ['Marijke, van hiernaast'] },
+  { label: 'Waar liggen de papieren?', lines: ['Blauwe map, bureau boven', 'Testament: bij de notaris'] },
+  { label: 'Wie is de notaris?', lines: ['Kaartje zit achterin'] },
+  { label: 'Laatst bijgewerkt', lines: ['eerste zondag van maart'] },
+];
+const subtitle = 'Invulboek voor geldzaken, papieren en wensen';
+---
+
+<div class="scene" role="img" aria-label="Het invulboekje ligt open op tafel, ingevuld met potlood. Erachter ligt een gesloten exemplaar.">
+  {/* Shadows get their own plane: in one 3D space they would cut through the pages. */}
+  <div class="table-plane" aria-hidden="true">
+    <div class="closed-book"><div class="shadow"></div></div>
+    <div class="open-book flat"><div class="shadow"></div></div>
+  </div>
+  <div class="table-plane" aria-hidden="true">
+    <div class="closed-book">
+      <div class="back-cover"></div><div class="edge-front"></div><div class="edge-side"></div>
+      <div class="cover"><span class="scene-brand">helder<b>nalaten</b></span><span class="scene-title">{bookTitle}</span><span class="scene-subtitle">{subtitle}</span></div>
+    </div>
+    <div class="open-book">
+      <div class="back-cover"></div><div class="edge-front"></div><div class="edge-side"></div>
+      <div class="page-block">
+        <div class="scene-page">
+          <p class="scene-heading">Hier kunnen jullie beginnen</p>
+          {fields.map((field) => (
+            <><p class="scene-label">{field.label}</p>{field.lines.map((line) => <p class="pencil scene-line">{line}</p>)}</>
+          ))}
+        </div>
+      </div>
+      <div class="front-cover">
+        <div class="face cover"><span class="scene-brand">helder<b>nalaten</b></span><span class="scene-title">{bookTitle}</span><span class="scene-subtitle">{subtitle}</span></div>
+        <div class="face inside-cover"><div class="name-label"><p>Dit boekje is van</p><p class="pencil scene-line">Riet de Vries</p></div></div>
+      </div>
+    </div>
+    <div class="pencil-prop">
+      <i>
+    </i>
+      <svg viewBox="0 0 620 34" preserveAspectRatio="none">
+        <path d="M0 17 58 1V33Z" fill="#e6c595" />
+        <path d="M0 17 20 11.5V22.5Z" fill="#33383a" />
+        <path d="M58 1H530V12H50Z" fill="#c4583f" />
+        <path d="M50 11H530V23H50Z" fill="#a33f2b" />
+        <path d="M50 22H530V33H58Z" fill="#7d2d1d" />
+        <path d="M530 0H572V34H530Z" fill="#b9beb9" />
+        <path d="M538 0h4v34h-4zM550 0h4v34h-4zM562 0h4v34h-4z" fill="#858d88" />
+        <path d="M572 2H608Q620 2 620 17T608 32H572Z" fill="#e3a79a" />
+      </svg>
+    </div>
+  </div>
+</div>
